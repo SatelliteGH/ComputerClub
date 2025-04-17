@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Кибер-клуб</title>
-    <link rel="stylesheet" href="/styles/home-page.css">
+    <link rel="stylesheet" href="/src/assets/styles/home-page.css" />
 </head>
 <body>
     <header>
-        <img src="/img/main-logo.png" alt="MikuGame Logo" class="logo">
+        <img src="/src/assets/img/main-logo.png" alt="MikuGame Logo" class="logo">
         <nav>
             <ul>
                 <li><a href="#about">О клубе</a></li>
@@ -25,7 +25,7 @@
         <section class="main-banner">
             <h1>Добро пожаловать в MikuGames </h1>
             <p>Игра начинается здесь!</p>
-            <img src="/img/home-banner.png" alt="Gaming banner" class="banner-img">
+            <img src="/src/assets/img/home-banner.png" alt="Gaming banner" class="banner-img">
         </section>
 
         <section id="about" class="content-section animate">
@@ -91,17 +91,6 @@
 
         animElements.forEach(el => observer.observe(el));
     </script>
-
-    // Бронирование
-    document.getElementById('bookingForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const fields = this.querySelectorAll('input');
-        const [username, date, time, hours] = Array.from(fields).map(f => f.value);
-
-        document.getElementById('bookingMsg').textContent =
-            `Спасибо, ${username}! Бронь на ${hours} ч. оформлена на ${date} в ${time}`;
-        this.reset();
-    });
 </script>
 </body>
 </html>
