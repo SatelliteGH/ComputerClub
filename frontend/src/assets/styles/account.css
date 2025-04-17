@@ -1,0 +1,97 @@
+  body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: black;
+      color: white;
+      background-image: url('banner-mikugame.jpg');
+      background-size: cover;
+      background-position: center;
+      backdrop-filter: blur(4px);
+  }
+
+  .dashboard {
+      background-color: rgba(0, 0, 0, 0.85);
+      margin: 60px auto;
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 700px;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+  }
+
+  .dashboard h1 {
+      color: cyan;
+      margin-bottom: 20px;
+      text-align: center;
+  }
+
+  .section {
+      margin-top: 30px;
+  }
+
+  .section h2 {
+      color: #00ffff;
+      margin-bottom: 10px;
+  }
+
+  .wallet, .history, .actions, .booking {
+      background-color: #111;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.1);
+  }
+
+  .input-field {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+      background-color: #222;
+      color: white;
+  }
+
+  .main-btn {
+      background-color: cyan;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+  }
+
+  .main-btn:hover {
+      background-color: #00bcd4;
+  }
+
+  table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+  }
+
+  table th, table td {
+      border: 1px solid #444;
+      padding: 10px;
+      text-align: left;
+  }
+
+  table th {
+      background-color: #222;
+  }
+
+  .danger {
+      background-color: red;
+      color: white;
+      margin-top: 10px;
+  }
+
+  .danger:hover {
+      background-color: darkred;
+  }
+
+  .status-msg {
+      margin-top: 10px;
+      font-weight: bold;
+  }
