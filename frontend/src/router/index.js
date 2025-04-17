@@ -7,7 +7,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: App, // Используем App.vue вместо HomeView
+      component: App,
     },
   ],
 })
