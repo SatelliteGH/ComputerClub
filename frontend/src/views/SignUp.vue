@@ -1,4 +1,5 @@
 <template>
+      <AuthLayout>
     <div class="register-box">
       <h2>Регистрация</h2>
       <form @submit.prevent="handleRegister">
@@ -12,11 +13,14 @@
         Уже есть аккаунт? <router-link to="/signin">Войти</router-link>
       </div>
     </div>
+  </AuthLayout>
   </template>
   
   <script>
+  import AuthLayout from '@/layouts/AuthLayout.vue'
   export default {
     name: 'Register',
+    components: {AuthLayout},
     data() {
       return {
         username: '',
@@ -39,76 +43,5 @@
   }
   </script>
   
-  <style scoped>
-  body {
-    background-color: black;
-    color: white;
-    font-family: 'Arial', sans-serif;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-image: url('@/assets/img/banner-mikugame.jpg');
-    background-size: cover;
-    background-position: center;
-    backdrop-filter: blur(4px);
-  }
-  
-  .register-box {
-    background-color: rgba(0, 0, 0, 0.8);
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
-    max-width: 400px;
-    width: 100%;
-    text-align: center;
-  }
-  
-  .register-box h2 {
-    margin-bottom: 20px;
-    color: cyan;
-  }
-  
-  .input-field {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: none;
-    border-radius: 8px;
-    background-color: #222;
-    color: white;
-    font-size: 16px;
-  }
-  
-  .main-btn {
-    background-color: cyan;
-    color: black;
-    border: none;
-    padding: 12px 24px;
-    font-size: 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 10px;
-  }
-  
-  .main-btn:hover {
-    background-color: #00bcd4;
-  }
-  
-  .back-link {
-    margin-top: 20px;
-    font-size: 14px;
-  }
-  
-  .back-link a {
-    color: cyan;
-    text-decoration: none;
-  }
-  
-  .back-link a:hover {
-    text-decoration: underline;
-  }
-  </style>
+  <style scoped src="@/assets/styles/sign-up.css">  </style>
   
