@@ -16,8 +16,7 @@
 
     <main>
       <section class="main-banner">
-        <h1>Добро пожаловать в MikuGames </h1>
-        <p>Игра начинается здесь!</p>
+        <h1>Добро пожаловать в MikuGame</h1>
         <img src="@/assets/img/home-banner.png" alt="Gaming banner" class="banner-img" />
       </section>
 
