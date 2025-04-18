@@ -1,0 +1,13 @@
+﻿using Microsoft.EntityFrameworkCore;
+using club_backend.Models;
+
+namespace club_backend.Data;
+
+public class AppDbContext : DbContext
+{
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+    }
+
+    public DbSet<User> Users { get; set; }
+}

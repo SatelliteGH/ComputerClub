@@ -1,0 +1,8 @@
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net7.0\backend.csproj.AssemblyReference.cache
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net7.0\backend.GeneratedMSBuildEditorConfig.editorconfig
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net7.0\backend.AssemblyInfoInputs.cache
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net7.0\backend.AssemblyInfo.cs
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net7.0\backend.csproj.CoreCompileInputs.cache
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net7.0\backend.MvcApplicationPartsAssemblyInfo.cs
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net7.0\backend.MvcApplicationPartsAssemblyInfo.cache
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net7.0\backend.sourcelink.json
