@@ -4,11 +4,11 @@
         <img src="@/assets/img/main-logo.png" alt="MikuGame Logo" class="logo" />
         <nav>
           <ul>
-            <li><router-link to="#about">О клубе</router-link></li>
-            <li><router-link to="#pricing">Стоимость</router-link></li>
-            <li><router-link to="#services">Услуги</router-link></li>
-            <li><router-link to="#equipment">Оборудование</router-link></li>
-            <li><router-link to="#contacts">Контакты</router-link></li>
+            <li><a href="#about">О клубе</a></li>
+      <li><a href="#pricing">Стоимость</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#equipment">Оборудование</a></li>
+      <li><a href="#contacts">Контакты</a></li>
             <li><router-link to="/signin">Личный кабинет</router-link></li>
           </ul>
         </nav>
