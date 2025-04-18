@@ -8,7 +8,7 @@
       </form>
       <p :style="{ color: messageColor }">{{ loginMsg }}</p>
       <div class="register-link">
-        Нет аккаунта? <router-link to="/register">Зарегистрироваться</router-link>
+        Нет аккаунта? <router-link to="/signup">Зарегистрироваться</router-link>
       </div>
     </div>
   </template>
@@ -30,7 +30,7 @@
           this.loginMsg = 'Успешный вход!'
           this.messageColor = 'lightgreen'
           setTimeout(() => {
-            this.$router.push('/dashboard') // обязательно должен быть настроен маршрут
+            this.$router.push('/account') // обязательно должен быть настроен маршрут
           }, 1000)
         } else {
           this.loginMsg = 'Неверные данные'
