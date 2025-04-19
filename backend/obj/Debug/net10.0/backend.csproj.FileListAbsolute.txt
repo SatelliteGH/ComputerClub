@@ -35,3 +35,7 @@ D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\obj\Debug\net10.0\ref\backend.
 D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
 D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\bin\Debug\net10.0\Npgsql.dll
 D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\bin\Debug\net10.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\bin\Debug\net10.0\BCrypt.Net-Next.dll
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\bin\Debug\net10.0\BouncyCastle.Cryptography.dll
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\bin\Debug\net10.0\MailKit.dll
+D:\Work\BSUIR\SDT\Coursework\ComputerClub\backend\bin\Debug\net10.0\MimeKit.dll

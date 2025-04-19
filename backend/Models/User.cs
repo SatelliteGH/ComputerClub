@@ -15,4 +15,16 @@ public class User
 
     [Column("password_hash")]
     public string PasswordHash { get; set; }
+
+    [Column("is_email_verified")]
+    public bool IsEmailVerified { get; set; }
+
+    [Column("created_at")]
+    public DateTime? CreatedAt { get; set; }
+
+    [Column("verification_code")]
+    public string VerificationCode { get; set; }
+
+    [Column("verification_code_sent_at")]
+    public DateTime? VerificationCodeSentAt { get; set; }
 }
