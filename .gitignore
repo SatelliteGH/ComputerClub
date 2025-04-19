@@ -1,12 +1,13 @@
 # JetBrains
 .idea/
 
-<<<<<<< HEAD
+# Project auto generated
+backend/bin/
+backend/obj/
+
 # Solution
 *.sln
 
-=======
->>>>>>> 6beb407f355bbbb43084031a180d626d3df4b977
 # VSCode
 .vscode/
 
