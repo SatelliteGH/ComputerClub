@@ -1,11 +1,11 @@
 Как начать работу?
 
-Для начала, нужно убедится, что установлено следующее:
-Node.js --> https://nodejs.org/en
-.NET 10 --> https://dotnet.microsoft.com/en-us/download/dotnet/10.0
-PostgreSQL --> https://www.enterprisedb.com/downloads/postgres-postgresql-downloads (требуется VPN)
-pgAdmin4 --> https://www.pgadmin.org/download/pgadmin-4-windows/
-git/git bash --> https://git-scm.com/downloads
+Для начала, нужно убедится, что установлено следующее:<br />
+Node.js --> https://nodejs.org/en <br />
+.NET 10 --> https://dotnet.microsoft.com/en-us/download/dotnet/10.0 <br />
+PostgreSQL --> https://www.enterprisedb.com/downloads/postgres-postgresql-downloads (требуется VPN) <br />
+pgAdmin4 --> https://www.pgadmin.org/download/pgadmin-4-windows/ <br />
+git/git bash --> https://git-scm.com/downloads <br />
 
 Все остальное, теоретически, установится само. После установок ОБЯЗАТЕЛЬНО перезапустить компьютер!
 
