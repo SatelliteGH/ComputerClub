@@ -5,89 +5,124 @@ using club_backend.Services;
 using club_backend.Utilities;
 using Microsoft.EntityFrameworkCore;
 
-namespace club_backend.Controllers
+namespace club_backend.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class AuthController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class AuthController : ControllerBase
+    private readonly AppDbContext _context;
+    private readonly VerificationCodeService _verificationCodeService;
+    private readonly EmailService _emailService;
+
+
+    public AuthController(AppDbContext context, VerificationCodeService verificationCodeService,
+                          EmailService emailService)
     {
-        private readonly AppDbContext _context;
-        private readonly VerificationCodeService _verificationCodeService;
-        private readonly EmailService _emailService;
+        _context = context;
+        _verificationCodeService = verificationCodeService;
+        _emailService = emailService;
+    }
 
 
-        public AuthController(AppDbContext context, VerificationCodeService verificationCodeService,
-                              EmailService emailService)
+    [HttpPost("login")]
+    public async Task<IActionResult> Login([FromBody] LoginRequest loginRequest)
+    {
+        var existingUser = await _context.Users
+                                         .FirstOrDefaultAsync(u => u.Email == loginRequest.Email);
+
+        if (existingUser == null)
         {
-            _context = context;
-            _verificationCodeService = verificationCodeService;
-            _emailService = emailService;
+            return NotFound("User not found.");
         }
 
-
-        [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] RegisterRequest registerModel)
+        if (!HashUtility.VerifyHash(loginRequest.Password, existingUser.PasswordHash))
         {
-            var existingUser = await _context.Users
-                                             .FirstOrDefaultAsync(u => u.Email == registerModel.Email);
-            if (existingUser != null && !existingUser.IsEmailVerified)
+            return Unauthorized("Invalid password.");
+        }
+
+        return Ok("Login successful.");
+    }
+
+
+    [HttpPost("register")]
+    public async Task<IActionResult> Register([FromBody] RegisterRequest registerRequest)
+    {
+        var existingUser = await _context.Users
+                                         .FirstOrDefaultAsync(u => u.Email == registerRequest.Email);
+        if (existingUser != null && !existingUser.IsEmailVerified)
+        {
+            if (existingUser.VerificationCodeSentAt.HasValue &&
+                existingUser.VerificationCodeSentAt.Value.AddMinutes(10) < DateTime.UtcNow)
             {
-                if (existingUser.VerificationCodeSentAt.HasValue &&
-                    existingUser.VerificationCodeSentAt.Value.AddMinutes(10) < DateTime.UtcNow)
-                {
-                    existingUser.VerificationCodeSentAt = null;
-                    _context.Update(existingUser);
-                    await _context.SaveChangesAsync();
-                }
-                else
-                {
-                    return Ok("User is already registered, but email is not verified.");
-                }
+                existingUser.VerificationCodeSentAt = null;
+                _context.Update(existingUser);
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                return Ok("User is already registered, but email is not verified.");
+            }
+        }
+
+        string verificationCode = VerificationCodeUtility.GenerateVerificationCode();
+        Console.WriteLine($"Verification code: {verificationCode}");
+
+        var user = new User
+        {
+            Email = registerRequest.Email,
+            PasswordHash = HashUtility.GenerateHash(registerRequest.PasswordHash),
+            IsEmailVerified = false,
+            VerificationCodeSentAt = DateTime.UtcNow,
+        };
+
+        _verificationCodeService.StoreCode(registerRequest.Email, verificationCode);
+
+        _context.Users.Add(user);
+        await _context.SaveChangesAsync();
+
+        await _emailService.SendVerificationEmailAsync(registerRequest.Email, verificationCode);
+
+        return Ok($"The code has been sent to your email: {registerRequest.Email}");
+    }
+
+
+    [HttpPost("verify")]
+    public async Task<IActionResult> VerifyCode([FromBody] VerifyCodeRequest request)
+    {
+        if (_verificationCodeService.IsValidCode(request.Email, request.VerificationCode))
+        {
+            _verificationCodeService.RemoveCode(request.Email);
+
+            User? user = await _context.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
+            if (user == null)
+            {
+                return NotFound("User not found.");
             }
 
-            string verificationCode = VerificationCodeUtility.GenerateVerificationCode();
-            Console.WriteLine($"Verification code: {verificationCode}");
-
-            var user = new User
-            {
-                Email = registerModel.Email,
-                PasswordHash = HashUtility.GenerateHash(registerModel.PasswordHash),
-                IsEmailVerified = false,
-                VerificationCodeSentAt = DateTime.UtcNow,
-            };
-
-            _verificationCodeService.StoreCode(registerModel.Email, verificationCode);
-
-            _context.Users.Add(user);
+            user.IsEmailVerified = true;
+            _context.Users.Update(user);
             await _context.SaveChangesAsync();
 
-            await _emailService.SendVerificationEmailAsync(registerModel.Email, verificationCode);
-
-            return Ok($"The code has been sent to your email: {registerModel.Email}");
+            return Ok("Email verified successfully!");
         }
 
+        return BadRequest("Invalid verification code.");
+    }
 
-        [HttpPost("verify")]
-        public async Task<IActionResult> VerifyCode([FromBody] VerifyCodeRequest request)
+
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request)
+    {
+        User? user = await _context.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
+        if (user == null)
         {
-            if (_verificationCodeService.IsValidCode(request.Email, request.VerificationCode))
-            {
-                _verificationCodeService.RemoveCode(request.Email);
-
-                User? user = await _context.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
-                if (user == null)
-                {
-                    return NotFound("User not found.");
-                }
-
-                user.IsEmailVerified = true;
-                _context.Users.Update(user);
-                await _context.SaveChangesAsync();
-
-                return Ok("Email verified successfully!");
-            }
-
-            return BadRequest("Invalid verification code.");
+            return NotFound($"User with email {request.Email} not found.");
         }
+
+        await _emailService.SendEmailAsync(request.Email, "MikuGame Account Password",
+                                           "Your password is: " + HashUtility.Unhash(user.PasswordHash));
+
+        return Ok("Password has been sent to your email.");
     }
 }

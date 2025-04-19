@@ -14,17 +14,17 @@ namespace club_backend.Services
         private readonly string _organizationName = "MikuGame computer club";
 
 
-        public async Task SendVerificationEmailAsync(string toEmail, string verificationCode)
+        public async Task SendEmailAsync(string toEmail, string subject, string body)
         {
             MimeMessage message = new();
             message.From.Add(new MailboxAddress(_organizationName, _smtpUsername));
             message.To.Add(new MailboxAddress(toEmail, toEmail));
-            message.Subject = "Email Verification Code";
+
+            message.Subject = subject;
 
             BodyBuilder bodyBuilder = new()
             {
-                TextBody =
-                    $"Hello! \n\nYour verification code is: {verificationCode}\n\nPlease use this code to complete your registration."
+                TextBody = body
             };
 
             message.Body = bodyBuilder.ToMessageBody();
@@ -46,6 +46,18 @@ namespace club_backend.Services
                     throw;
                 }
             }
+        }
+
+
+        public async Task SendVerificationEmailAsync(string toEmail, string verificationCode)
+        {
+            string verificationText =
+                $"Hello! \n\nYour verification code is: {verificationCode}\n\n" +
+                $"Please use this code to complete your registration.";
+            
+            string verificationSubject = "Email Verification Code";
+
+            await SendEmailAsync(toEmail, verificationSubject, verificationText);
         }
     }
 }

@@ -52,11 +52,23 @@ body {
     background-color: #00bcd4;
   }
   
+  .forgot-password {
+    font-size: 14px;
+  }
+  .forgot-password {
+    color: cyan;
+    text-decoration: none;
+  }
+  
+  .forgot-password:hover {
+    text-decoration: underline;
+  }
+
   .register-link {
     margin-top: 20px;
     font-size: 14px;
   }
-  
+
   .register-link a {
     color: cyan;
     text-decoration: none;
