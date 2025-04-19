@@ -11,11 +11,9 @@
 
       <form v-if="step === 2" @submit.prevent="handleVerifyCode">
   <VerificationCodeInput v-model="verificationCode" />
-  <button type="submit" class="main-btn">Confirm Code</button>
+  <button type="submit" class="main-btn">Confirm code</button>
 </form>
-
       <p :style="{ color: messageColor }">{{ registerMsg }}</p>
-
       <div class="back-link" v-if="step === 1">
         Already have an account? <router-link to="/signin">Sing In</router-link>
       </div>
@@ -73,6 +71,8 @@ export default {
         this.email = '';
         this.password = '';
         this.verificationCode = '';
+
+        this.$router.push('/signin');
       } catch (error) {
         this.registerMsg = error.response?.data || 'Invalid code';
         this.messageColor = 'red';
