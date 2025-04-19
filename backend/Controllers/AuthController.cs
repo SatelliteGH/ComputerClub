@@ -35,7 +35,6 @@ namespace club_backend.Controllers
                 if (existingUser.VerificationCodeSentAt.HasValue &&
                     existingUser.VerificationCodeSentAt.Value.AddMinutes(10) < DateTime.UtcNow)
                 {
-                    existingUser.VerificationCode = "";
                     existingUser.VerificationCodeSentAt = null;
                     _context.Update(existingUser);
                     await _context.SaveChangesAsync();
@@ -47,13 +46,13 @@ namespace club_backend.Controllers
             }
 
             string verificationCode = VerificationCodeUtility.GenerateVerificationCode();
+            Console.WriteLine($"Verification code: {verificationCode}");
 
             var user = new User
             {
                 Email = registerModel.Email,
                 PasswordHash = HashUtility.GenerateHash(registerModel.PasswordHash),
                 IsEmailVerified = false,
-                VerificationCode = verificationCode,
                 VerificationCodeSentAt = DateTime.UtcNow,
             };
 

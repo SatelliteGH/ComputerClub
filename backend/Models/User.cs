@@ -22,8 +22,6 @@ public class User
     [Column("created_at")]
     public DateTime? CreatedAt { get; set; }
 
-    [Column("verification_code")]
-    public string VerificationCode { get; set; }
 
     [Column("verification_code_sent_at")]
     public DateTime? VerificationCodeSentAt { get; set; }
