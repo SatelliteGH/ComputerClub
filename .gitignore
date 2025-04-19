@@ -1,0 +1,48 @@
+# JetBrains
+.idea/
+
+<<<<<<< HEAD
+# Solution
+*.sln
+
+=======
+>>>>>>> 6beb407f355bbbb43084031a180d626d3df4b977
+# VSCode
+.vscode/
+
+# Node.js (если используется)
+node_modules/
+
+# .env files (если есть)
+.env
+.env.*
+
+# Директории и файлы сборки
+/dist
+/build
+/out
+/tmp
+/target
+
+# Логи
+*.log
+*.log.*
+
+# Файлы кеша и настроек редакторов
+/.idea/
+/.vscode/
+/*.swp
+*.swo
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# Mac system files
+.DS_Store
+
+# JetBrains Rider (если используется)
+.idea/.idea/
+
+# VSCode settings
+.vscode/settings.json
