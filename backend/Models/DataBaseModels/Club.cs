@@ -16,4 +16,6 @@ public class Club
     [ForeignKey("contact_id")]
     public int? ContactId { get; set; }
     public virtual Contact Contact { get; set; }
+
+    public ICollection<ClubService> ClubServices { get; set; }
 }
