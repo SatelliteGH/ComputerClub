@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using club_backend.Models;
+using club_backend.Models.DataBase;
 
 namespace club_backend.Data;
 

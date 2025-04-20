@@ -1,4 +1,4 @@
-﻿namespace club_backend.Models;
+﻿namespace club_backend.Models.Request.Authorization;
 
 public class ForgotPasswordRequest
 {

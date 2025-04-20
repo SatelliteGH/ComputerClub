@@ -1,9 +1,10 @@
 using club_backend.Data;
 using club_backend.Models;
+using club_backend.Models.DataBase;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace club_backend.Controllers;
+namespace club_backend.Controllers.DataBase;
 
 [ApiController]
 [Route("api/[controller]")]

@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace club_backend.Models;
+namespace club_backend.Models.DataBase;
 
 [Table("contacts")]
 public class Contact
