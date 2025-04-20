@@ -11,4 +11,5 @@ public class AppDbContext : DbContext
 
     public DbSet<User> Users { get; set; }
     public DbSet<Club> Clubs { get; set; }
+    public DbSet<Contact> Contacts { get; set; }
 }

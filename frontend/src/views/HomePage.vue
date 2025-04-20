@@ -1,8 +1,8 @@
 <template>
-  <header class="navigation-header">
+  <header class="header-navigation">
     <img src="@/assets/img/main-logo.png" alt="MikuGame Logo" class="logo" />
-    <nav class="main-nav">
-      <ul class="nav-list">
+    <nav class="navigation">
+      <ul class="navigation-list">
         <li><a href="#about">О клубе</a></li>
         <li><a href="#pricing">Стоимость</a></li>
         <li><a href="#services">Услуги</a></li>
@@ -13,29 +13,37 @@
     </nav>
   </header>
 
-  <div class="info">
-    <section class="main-banner">
+  <div class="page-info">
+    <section class="banner-section">
       <h1>Добро пожаловать в MikuGame</h1>
-      <img src="@/assets/img/home-banner.png" alt="Gaming banner" class="banner-img" />
+      <img src="@/assets/img/home-banner.png" alt="Gaming banner" class="banner-image" />
     </section>
 
-    <section class="club-buttons">
+    <section class="club-selection">
       <h2>Выберите клуб:</h2>
-      <div class="button-container">
-        <button
-          v-for="club in clubs"
-          :key="club.id"
-          class="club-btn"
-          @click="selectClub(club.id)"
-        >
+      <div class="club-buttons-container">
+        <button v-for="club in clubs" :key="club.id"
+          :class="['club-button', { 'selected-club': selectedClub && selectedClub.id === club.id }]"
+          @click="selectClub(club)">
           {{ club.address }}
         </button>
       </div>
     </section>
 
-    <section id="about" class="content-section animate">
+    <section id="about" class="content-section-about fade-in">
       <h1>О клубе</h1>
       <p>Информация о клубе будет меняться в зависимости от выбранного адреса.</p>
+    </section>
+
+    <section id="contacts" class="content-section-contacts fade-in">
+      <h1>Контакты клуба</h1>
+      <div v-if="selectedClub && selectedClub.contact">
+        <p>
+          <strong>Телефон:</strong> {{ selectedClub.contact.phoneNumber }}<br />
+          <strong>Email:</strong> {{ selectedClub.contact.email }}<br />
+        </p>
+      </div>
+      <p v-else>Контакты не найдены.</p>
     </section>
 
   </div>
@@ -49,13 +57,13 @@ export default {
   data() {
     return {
       clubs: [],
-      selectedClubId: null
+      selectedClub: null // Сохраняем выбранный клуб
     }
   },
   mounted() {
     this.loadClubs()
 
-    const animElements = document.querySelectorAll('.animate')
+    const animElements = document.querySelectorAll('.fade-in')
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -69,19 +77,17 @@ export default {
   methods: {
     async loadClubs() {
       try {
-        const response = await axios.get('http://localhost:5144/api/club');
-        console.log('Clubs loaded:', response.data);
+        const response = await axios.get('http://localhost:5144/api/clubs');
         this.clubs = response.data;
       } catch (error) {
         console.error('Ошибка загрузки клубов:', error);
       }
     },
-    selectClub(id) {
-      this.selectedClubId = id;
+    selectClub(club) {
+      this.selectedClub = club;
     }
   }
 }
 </script>
 
-<style scoped src="@/assets/styles/home-page.css"></style>
-
+<style src="@/assets/styles/home-page.css" scoped></style>

@@ -13,4 +13,8 @@ public class Club
     [Column("address")]
     public string Address { get; set; }
 
+    [Column("contact_id")]
+    public int? ContactId { get; set; }
+    public virtual Contact Contact { get; set; }
+
 }
