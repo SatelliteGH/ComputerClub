@@ -1,0 +1,34 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace club_backend.Models.DataBase
+{
+    [Table("sessions")]
+    public class Session
+    {
+        [Key]
+        [Column("id")]
+        public int Id { get; set; }
+
+        [Column("start_time")]
+        public DateTime StartTime { get; set; }
+
+        [Column("end_time")]
+        public DateTime EndTime { get; set; }
+
+        [ForeignKey("service_id")]
+        [Column("service_id")]
+        public int ServiceId { get; set; }
+        public virtual Service Service { get; set; }
+
+        [ForeignKey("club_id")]
+        [Column("club_id")]
+        public int ClubId { get; set; }
+        public virtual Club Club { get; set; }
+
+        [ForeignKey("user_id")]
+        [Column("user_id")]
+        public int UserId { get; set; }
+        public virtual User User { get; set; }
+    }
+}

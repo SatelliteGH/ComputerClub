@@ -18,4 +18,5 @@ public class AppDbContext : DbContext
     public DbSet<Computer> Computers { get; set; }
     public DbSet<Service> Services { get; set; }
     public DbSet<TimePeriod> TimePeriods { get; set; }
+    public DbSet<Session> Sessions { get; set; }
 }
