@@ -17,14 +17,12 @@ public class ContactsController : ControllerBase
         _context = context;
     }
 
-    // Получение всех контактов
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Contact>>> GetContacts()
     {
         return await _context.Contacts.ToListAsync();
     }
 
-    // Добавление нового контакта
     [HttpPost]
     public async Task<ActionResult<Contact>> PostContact(Contact contact)
     {
@@ -33,7 +31,6 @@ public class ContactsController : ControllerBase
         return CreatedAtAction(nameof(GetContacts), new { id = contact.Id }, contact);
     }
 
-    // Обновление контакта
     [HttpPut("{id}")]
     public async Task<IActionResult> PutContact(int id, Contact contact)
     {
@@ -61,7 +58,6 @@ public class ContactsController : ControllerBase
         return NoContent();
     }
 
-    // Удаление контакта
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteContact(int id)
     {

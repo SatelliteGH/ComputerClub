@@ -20,7 +20,6 @@ public class ClubsController : ControllerBase
     }
 
 
-    // Получение всех клубов с контактами
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Club>>> GetClubs()
     {
@@ -29,7 +28,6 @@ public class ClubsController : ControllerBase
     }
 
 
-    // Получение клуба по ID
     [HttpGet("{id}")]
     public async Task<ActionResult<Club>> GetClub(int id)
     {
@@ -43,7 +41,6 @@ public class ClubsController : ControllerBase
     }
 
 
-    // Добавление нового клуба
     [HttpPost]
     public async Task<ActionResult<Club>> PostClub(Club club)
     {
@@ -53,7 +50,6 @@ public class ClubsController : ControllerBase
     }
 
 
-    // Обновление клуба
     [HttpPut("{id}")]
     public async Task<IActionResult> PutClub(int id, Club club)
     {
@@ -73,17 +69,14 @@ public class ClubsController : ControllerBase
             {
                 return NotFound();
             }
-            else
-            {
-                throw;
-            }
+
+            throw;
         }
 
         return NoContent();
     }
 
 
-    // Удаление клуба
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteClub(int id)
     {
