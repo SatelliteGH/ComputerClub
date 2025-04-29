@@ -11,9 +11,12 @@ public class ClubService
     public int Id { get; set; }
 
     [ForeignKey("club_id")]
+    [Column("club_id")]
+
     public int ClubId { get; set; }
 
     [ForeignKey("service_id")]
+    [Column("service_id")]
     public int ServiceId { get; set; }
 
     public Club Club { get; set; }
