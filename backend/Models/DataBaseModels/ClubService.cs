@@ -7,6 +7,7 @@ namespace club_backend.Models.DataBase;
 public class ClubService
 {
     [Key]
+    [Column("id")]
     public int Id { get; set; }
 
     [ForeignKey("club_id")]

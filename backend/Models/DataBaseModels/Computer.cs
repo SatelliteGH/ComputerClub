@@ -22,5 +22,4 @@ public class Computer
     [Column("resolution")]
     public string Resolution { get; set; }
 
-    public ICollection<Service> Services { get; set; }
 }

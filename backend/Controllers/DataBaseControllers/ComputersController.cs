@@ -22,7 +22,6 @@ namespace club_backend.Controllers.DataBaseControllers
         public async Task<ActionResult<IEnumerable<Computer>>> GetComputers()
         {
             return await _context.Computers
-                                 .Include(c => c.Services)
                                  .ToListAsync();
         }
 
@@ -31,7 +30,6 @@ namespace club_backend.Controllers.DataBaseControllers
         public async Task<ActionResult<Computer>> GetComputer(int id)
         {
             var computer = await _context.Computers
-                                         .Include(c => c.Services)
                                          .FirstOrDefaultAsync(c => c.Id == id);
 
             if (computer == null)

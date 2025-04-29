@@ -15,6 +15,4 @@ public class TimePeriod
 
     [Column("end_time")]
     public TimeSpan EndTime { get; set; }
-
-    public ICollection<Service> Services { get; set; }
 }

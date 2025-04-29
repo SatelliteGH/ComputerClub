@@ -1,6 +1,8 @@
+using backend.Models.CustomTypes;
 using club_backend.Data;
 using club_backend.Services;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,9 +25,14 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader();
     });
 });
-builder.Services.AddDbContext<AppDbContext>(options =>
-                                                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+NpgsqlConnection.GlobalTypeMapper.MapEnum<backend.Models.CustomTypes.ServiceClass>();
+builder.Services.AddDbContext<AppDbContext>(options =>
+                                                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
+                                                                  npgsqlOptions =>
+                                                                  {
+                                                                      npgsqlOptions.MapEnum<ServiceClass>("service_class");
+                                                                  }));
 
 var app = builder.Build();
 

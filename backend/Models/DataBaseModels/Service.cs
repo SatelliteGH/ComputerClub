@@ -12,11 +12,13 @@ public class Service
     public int Id { get; set; }
 
     [ForeignKey("time_period_id")]
+    [Column("time_period_id")]
     public int TimePeriodId { get; set; }
 
     public TimePeriod TimePeriod { get; set; }
 
     [ForeignKey("computer_id")]
+    [Column("computer_id")]
     public int ComputerId { get; set; }
 
     public Computer Computer { get; set; }

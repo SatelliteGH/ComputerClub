@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using backend.Models.CustomTypes;
+using Microsoft.EntityFrameworkCore;
 using club_backend.Models;
 using club_backend.Models.DataBase;
 
@@ -8,6 +9,12 @@ public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
+    }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasPostgresEnum<ServiceClass>("public", "service_class");
+
+        base.OnModelCreating(modelBuilder);
     }
 
 
