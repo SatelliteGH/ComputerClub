@@ -28,6 +28,4 @@ public class Service
 
     [Column("price")]
     public decimal Price { get; set; }
-
-    public ICollection<ClubService> ClubServices { get; set; }
 }
