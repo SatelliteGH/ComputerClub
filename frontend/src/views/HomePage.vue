@@ -19,6 +19,10 @@
       <img src="@/assets/img/home-banner.png" alt="Gaming banner" class="banner-image" />
     </section>
 
+    <section id="pricing" class="pricing-section">
+      <PricingTable />
+    </section>
+
     <section class="club-selection">
       <h2>Выберите клуб:</h2>
       <div class="club-buttons-container">
@@ -88,6 +92,10 @@ export default {
     }
   }
 }
+</script>
+
+<script setup>
+import PricingTable from '@/components/PricingTable.vue'
 </script>
 
 <style src="@/assets/styles/home-page.css" scoped></style>
