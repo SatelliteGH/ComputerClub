@@ -18,7 +18,4 @@ public class ClubService
     [ForeignKey("service_id")]
     [Column("service_id")]
     public int ServiceId { get; set; }
-
-    public Club Club { get; set; }
-    public Service Service { get; set; }
 }

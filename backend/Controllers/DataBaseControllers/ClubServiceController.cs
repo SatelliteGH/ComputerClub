@@ -11,50 +11,53 @@ namespace club_backend.Controllers.DataBaseControllers
     {
         private readonly AppDbContext _context;
 
+
         public ClubServiceController(AppDbContext context)
         {
             _context = context;
         }
 
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ClubService>>> GetClubServices()
         {
             return await _context.ClubServices
-                .Include(cs => cs.Club)  // Подгружаем связанные клубы
-                .Include(cs => cs.Service)  // Подгружаем связанные услуги
-                .ToListAsync();
+                                 .ToListAsync();
         }
 
-        [HttpGet("{clubId}/{serviceId}")]
-        public async Task<ActionResult<ClubService>> GetClubService(int clubId, int serviceId)
+
+        [HttpGet("GetServicesId/{clubId}")]
+        public async Task<ActionResult<IEnumerable<int>>> GetServicesIdByClub(int clubId)
         {
-            var clubService = await _context.ClubServices
-                .Include(cs => cs.Club)
-                .Include(cs => cs.Service)
-                .FirstOrDefaultAsync(cs => cs.ClubId == clubId && cs.ServiceId == serviceId);
-
-            if (clubService == null)
-            {
-                return NotFound();
-            }
-
-            return clubService;
+            return await _context.ClubServices.Where(cs => cs.ClubId == clubId)
+                                 .Select(cs => cs.ServiceId)
+                                 .ToListAsync();
         }
 
+        [HttpGet("GetClubsId/{serviceId}")]
+        public async Task<ActionResult<IEnumerable<int>>> GetClubsIdByService(int serviceId)
+        {
+            return await _context.ClubServices.Where(cs => cs.ServiceId == serviceId)
+                                 .Select(cs => cs.ClubId)
+                                 .ToListAsync();
+        }
         [HttpPost]
         public async Task<ActionResult<ClubService>> CreateClubService(ClubService clubService)
         {
             _context.ClubServices.Add(clubService);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetClubService), new { clubId = clubService.ClubId, serviceId = clubService.ServiceId }, clubService);
+            return CreatedAtAction(nameof(CreateClubService),
+                                   new { clubId = clubService.ClubId, serviceId = clubService.ServiceId }, clubService);
         }
+
 
         [HttpDelete("{clubId}/{serviceId}")]
         public async Task<IActionResult> DeleteClubService(int clubId, int serviceId)
         {
             var clubService = await _context.ClubServices
-                .FirstOrDefaultAsync(cs => cs.ClubId == clubId && cs.ServiceId == serviceId);
+                                            .FirstOrDefaultAsync(cs => cs.ClubId == clubId &&
+                                                                       cs.ServiceId == serviceId);
 
             if (clubService == null)
             {
