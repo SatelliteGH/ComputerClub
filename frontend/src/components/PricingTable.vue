@@ -30,48 +30,77 @@
   </template>
   
   <script>
-  import axios from 'axios'
-  
-  export default {
-    name: 'PricingTable',
-    data() {
-      return {
-        pricingData: [],
-        groupedPeriods: []
-      }
-    },
-    async mounted() {
-      try {
-        const response = await axios.get('http://localhost:5144/api/services')
-        this.pricingData = response.data
-        this.groupByTimePeriod()
-      } catch (error) {
-        console.error('Ошибка загрузки стоимости:', error)
-      }
-    },
-    methods: {
-      groupByTimePeriod() {
-        const map = new Map()
-  
-        this.pricingData.forEach(entry => {
-          const timeKey = `${entry.timePeriod.startTime}–${entry.timePeriod.endTime}`
-          if (!map.has(timeKey)) {
-            map.set(timeKey, {
-              time: timeKey,
-              classes: { 0: null, 1: null, 2: null }
-            })
-          }
-          map.get(timeKey).classes[entry.serviceClass] = entry.price
-        })
-  
-        this.groupedPeriods = Array.from(map.values())
-      },
-      formatPrice(val) {
-        return val !== null ? `${val} руб.` : '—'
+import axios from 'axios'
+
+export default {
+  name: 'PricingTable',
+  props: {
+    clubId: {
+      type: Number,
+      required: true
+    }
+  },
+  data() {
+    return {
+      pricingData: [],
+      groupedPeriods: []
+    }
+  },
+  watch: {
+    clubId: {
+      immediate: true,
+      handler(newClubId) {
+        if (newClubId) this.loadPricesForClub(newClubId)
       }
     }
+  },
+  methods: {
+    async loadPricesForClub(clubId) {
+  try {
+    // 1. Получаем список ID услуг
+    const serviceRes = await axios.get(`http://localhost:5144/api/ClubService/GetServicesId/${clubId}`)
+    const serviceIds = serviceRes.data
+    if (!Array.isArray(serviceIds) || serviceIds.length === 0) return
+
+    // 2. Получаем данные по каждой услуге отдельно
+    const promises = serviceIds.map(id =>
+      axios.get(`http://localhost:5144/api/Services/${id}`)
+    )
+    const serviceResponses = await Promise.all(promises)
+
+    // 3. Извлекаем только данные
+    this.pricingData = serviceResponses.map(res => res.data)
+    this.groupByTimePeriod()
+
+  } catch (err) {
+    console.error('Ошибка загрузки цен:', err)
   }
-  </script>
+},
+
+    groupByTimePeriod() {
+      const map = new Map()
+
+      this.pricingData.forEach(entry => {
+        const timeKey = `${entry.timePeriod.startTime}–${entry.timePeriod.endTime}`
+        if (!map.has(timeKey)) {
+          map.set(timeKey, {
+            time: timeKey,
+            classes: { 0: null, 1: null, 2: null }
+          })
+        }
+        map.get(timeKey).classes[entry.serviceClass] = entry.price
+      })
+
+      this.groupedPeriods = Array.from(map.values())
+    },
+
+    formatPrice(val) {
+      return val !== null ? `${val} руб.` : '—'
+    }
+  }
+}
+</script>
+
   
 <style scoped>
 .pricing-banner {
@@ -110,8 +139,8 @@
 
 .pricing-image-circle {
   flex-shrink: 0;
-  width: 220px;
-  height: 220px;
+  width: 240px;
+  height: 240px;
   border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);

@@ -5,7 +5,6 @@
       <ul class="navigation-list">
         <li><a href="#about">О клубе</a></li>
         <li><a href="#pricing">Стоимость</a></li>
-        <li><a href="#services">Услуги</a></li>
         <li><a href="#equipment">Оборудование</a></li>
         <li><a href="#contacts">Контакты</a></li>
         <li><router-link to="/signin">Личный кабинет</router-link></li>
@@ -17,10 +16,6 @@
     <section class="banner-section">
       <h1>Добро пожаловать в MikuGame</h1>
       <img src="@/assets/img/home-banner.png" alt="Gaming banner" class="banner-image" />
-    </section>
-
-    <section id="pricing" class="pricing-section">
-      <PricingTable />
     </section>
 
     <section class="club-selection">
@@ -37,6 +32,10 @@
     <section id="about" class="content-section-about fade-in">
       <h1>О клубе</h1>
       <p>Информация о клубе будет меняться в зависимости от выбранного адреса.</p>
+    </section>
+
+    <section id="pricing" class="pricing-section">
+      <PricingTable v-if="selectedClub" :clubId="selectedClub.id" />
     </section>
 
     <section id="contacts" class="content-section-contacts fade-in">
