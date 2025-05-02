@@ -83,3 +83,17 @@ body {
     align-items: center;
     height: 100%;
   }
+
+  .back-link {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  
+  .back-link a {
+    color: cyan;
+    text-decoration: none;
+  }
+  
+  .back-link a:hover {
+    text-decoration: underline;
+  }

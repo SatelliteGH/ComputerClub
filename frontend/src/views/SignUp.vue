@@ -17,6 +17,7 @@
       <div class="back-link" v-if="step === 1">
         Already have an account? <router-link to="/signin">Sing In</router-link>
       </div>
+      <div class="back-link"><router-link to="/">Back to home page</router-link></div>
     </div>
   </AuthLayout>
 </template>

@@ -20,6 +20,7 @@
       <div class="register-link">
         Don’t have an account? <router-link to="/signup">Sign Up</router-link>
       </div>
+      <div class="back-link"><router-link to="/">Back to home page</router-link></div>
     </div>
   </AuthLayout>
 </template>
