@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using backend.Models.CustomTypes;
 
 namespace club_backend.Models.DataBase;
 
@@ -22,6 +23,8 @@ public class User
     [Column("created_at")]
     public DateTime? CreatedAt { get; set; }
 
+    [Column("permission")]
+    public UserPermission Permission { get; set; }
 
     [Column("verification_code_sent_at")]
     public DateTime? VerificationCodeSentAt { get; set; }

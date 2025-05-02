@@ -1,3 +1,4 @@
+using backend.Models.CustomTypes;
 using Microsoft.AspNetCore.Mvc;
 using club_backend.Models;
 using club_backend.Data;
