@@ -38,6 +38,8 @@
       <PricingTable v-if="selectedClub" :clubId="selectedClub.id" />
     </section>
 
+    <EquipmentSection />
+
     <section id="contacts" class="content-section-contacts fade-in">
       <h1>Контакты клуба</h1>
       <div v-if="selectedClub && selectedClub.contact">
@@ -95,6 +97,7 @@ export default {
 
 <script setup>
 import PricingTable from '@/components/PricingTable.vue'
+import EquipmentSection from '@/components/EquipmentSection.vue'
 </script>
 
 <style src="@/assets/styles/home-page.css" scoped></style>
