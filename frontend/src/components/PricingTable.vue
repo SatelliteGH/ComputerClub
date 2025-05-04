@@ -70,6 +70,7 @@ export default {
 
     // 3. Извлекаем только данные
     this.pricingData = serviceResponses.map(res => res.data)
+    this.pricingData.sort((a, b) => a.timePeriod.startTime.localeCompare(b.timePeriod.startTime))
     this.groupByTimePeriod()
 
   } catch (err) {
