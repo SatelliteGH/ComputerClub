@@ -50,12 +50,23 @@ export default {
           password: this.password
         });
 
+
+
         this.loginMsg = response.data;
         this.messageColor = 'lightgreen';
 
         setTimeout(() => {
           this.$router.push('/account');
         }, 1000);
+      } catch (error) {
+        this.loginMsg = error.response?.data || 'Login failed';
+        this.messageColor = 'red';
+      }
+
+      try {
+        const response = await axios.get(`http://localhost:5144/api/userpermission/get/${this.email}`)
+        localStorage.setItem('accessLevel', response.data)
+
       } catch (error) {
         this.loginMsg = error.response?.data || 'Login failed';
         this.messageColor = 'red';

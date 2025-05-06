@@ -61,6 +61,17 @@
   const newPassword = ref('')
   const passwordMsg = ref('')
   const passwordMsgColor = ref('')
+
+
+  const accessLevel = ref(0)
+
+onMounted(() => {
+  const level = localStorage.getItem('accessLevel')
+  if (level !== null) {
+    accessLevel.value = parseInt(level)
+    console.log(accessLevel.value)
+  }
+})
   
   const changePassword = () => {
     if (oldPassword.value === currentPassword.value) {
