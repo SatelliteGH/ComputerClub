@@ -12,13 +12,13 @@
     </nav>
   </header>
 
-  <div class="page-info">
+  <div class="page-info" > 
     <section class="banner-section">
       <h1>Добро пожаловать в MikuGame</h1>
       <img src="@/assets/img/home-banner.png" alt="Gaming banner" class="banner-image" />
-    </section>
+    </section  >
 
-    <section class="club-selection">
+    <section class="club-selection" id="about">
       <h2>Выберите клуб:</h2>
       <div class="club-buttons-container">
         <button v-for="club in clubs" :key="club.id"
@@ -29,7 +29,7 @@
       </div>
     </section>
 
-    <section id="about" class="content-section-about fade-in">
+    <section v-if="selectedClub === null" class="content-section-about fade-in">
       <h1>О клубе</h1>
       <p>Информация о клубе будет меняться в зависимости от выбранного адреса.</p>
     </section>
