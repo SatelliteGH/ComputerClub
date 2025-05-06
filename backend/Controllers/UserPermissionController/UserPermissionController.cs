@@ -1,5 +1,6 @@
 using backend.Models.CustomTypes;
 using club_backend.Data;
+using club_backend.Models.DataBase;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,13 +22,13 @@ public class UserPermissionController : ControllerBase
     [HttpGet("get/{email}")]
     public async Task<ActionResult<UserPermission>> GetPermission(string email)
     {
-        var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+        User? user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
 
         if (user == null)
         {
             return NotFound($"User {email} not found.");
         }
 
-        return user.Permission;
+        return user.Permission ?? UserPermission.User;
     }
 }

@@ -24,7 +24,7 @@ public class User
     public DateTime? CreatedAt { get; set; }
 
     [Column("permission")]
-    public UserPermission Permission { get; set; } = UserPermission.User;
+    public UserPermission? Permission { get; set; } = UserPermission.User;
 
     [Column("verification_code_sent_at")]
     public DateTime? VerificationCodeSentAt { get; set; }
