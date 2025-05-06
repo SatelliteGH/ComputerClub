@@ -13,6 +13,7 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasPostgresEnum<ServiceClass>("public", "service_class");
+        modelBuilder.HasPostgresEnum<UserPermission>("public", "user_permission");
 
         base.OnModelCreating(modelBuilder);
     }

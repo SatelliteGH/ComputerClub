@@ -26,13 +26,20 @@ builder.Services.AddCors(options =>
     });
 });
 
-NpgsqlConnection.GlobalTypeMapper.MapEnum<backend.Models.CustomTypes.ServiceClass>();
+NpgsqlConnection.GlobalTypeMapper.MapEnum<ServiceClass>();
+NpgsqlConnection.GlobalTypeMapper.MapEnum<UserPermission>();
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-                                                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
-                                                                  npgsqlOptions =>
-                                                                  {
-                                                                      npgsqlOptions.MapEnum<ServiceClass>("service_class");
-                                                                  }));
+{
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
+                      npgsqlOptions =>
+                      {
+                          npgsqlOptions.MapEnum<ServiceClass>("service_class");
+                          npgsqlOptions.MapEnum<UserPermission>("user_permission");
+                      });
+
+
+});
 
 var app = builder.Build();
 
