@@ -37,6 +37,7 @@
 }
 
 .navigation-list a,
+.navigation-list li,
 .navigation-list router-link {
   color: white;
   text-decoration: none;
@@ -45,6 +46,7 @@
 }
 
 .navigation-list a:hover,
+.navigation-list li:hover,
 .navigation-list router-link:hover {
   color: cyan;
 }

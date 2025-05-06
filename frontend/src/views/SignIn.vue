@@ -49,7 +49,7 @@ export default {
           email: this.email,
           password: this.password
         });
-
+        localStorage.setItem('userEmail',  this.email)
 
 
         this.loginMsg = response.data;

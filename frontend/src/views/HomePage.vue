@@ -7,16 +7,16 @@
         <li><a href="#pricing">Стоимость</a></li>
         <li><a href="#equipment">Оборудование</a></li>
         <li><a href="#contacts">Контакты</a></li>
-        <li><router-link to="/signin">Личный кабинет</router-link></li>
+        <li @click="goToAccountOrSignin">Личный кабинет</li>
       </ul>
     </nav>
   </header>
 
-  <div class="page-info" > 
+  <div class="page-info">
     <section class="banner-section">
       <h1>Добро пожаловать в MikuGame</h1>
       <img src="@/assets/img/home-banner.png" alt="Gaming banner" class="banner-image" />
-    </section  >
+    </section>
 
     <section class="club-selection" id="about">
       <h2>Выберите клуб:</h2>
@@ -90,8 +90,23 @@ export default {
     },
     selectClub(club) {
       this.selectedClub = club;
+    },
+
+  async goToAccountOrSignin() {
+    try {
+      const res = await axios.get('http://localhost:5144/api/auth/check-session', { withCredentials: true })
+        console.log(res.status)
+
+      if (res.status === 200) {
+        this.$router.push('/account')
+      } else {
+        this.$router.push('/signin')
+      }
+    } catch (e) {
+      this.$router.push('/signin')
     }
   }
+}
 }
 </script>
 

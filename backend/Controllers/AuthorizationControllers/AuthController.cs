@@ -44,6 +44,8 @@ public class AuthController : ControllerBase
             return Unauthorized("Invalid password.");
         }
 
+        HttpContext.Session.SetString("UserId", existingUser.Id.ToString());
+
         return Ok("Login successful.");
     }
 
@@ -111,6 +113,22 @@ public class AuthController : ControllerBase
         }
 
         return BadRequest("Invalid verification code.");
+    }
+
+    [HttpGet("check-session")]
+    public IActionResult CheckSession()
+    {
+        var userId = HttpContext.Session.GetString("UserId");
+        if (userId != null)
+            return Ok();
+        return Unauthorized();
+    }
+
+    [HttpPost("logout")]
+    public IActionResult Logout()
+    {
+        HttpContext.Session.Remove("UserId");
+        return Ok("Logged out");
     }
 
 

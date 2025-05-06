@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import axios from 'axios'
 
 const routes = [
   {
@@ -19,13 +20,29 @@ const routes = [
   {
     path: '/account',
     name: 'account',
-    component: () => import('@/views/Account.vue')
+    component: () => import('@/views/Account.vue'),
+    meta: { requiresAuth: true }
   }
 ]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes
+})
+
+router.beforeEach(async (to, from, next) => {
+  if (to.meta.requiresAuth) {
+    try {
+      await axios.get('http://localhost:5144/api/auth/check-session', {
+        withCredentials: true
+      })
+      next()
+    } catch {
+      next('/signin') 
+    }
+  } else {
+    next()
+  }
 })
 
 export default router

@@ -15,6 +15,18 @@ builder.Services.AddScoped<EmailService>();
 builder.Services.AddMemoryCache();
 builder.Services.AddScoped<VerificationCodeService>();
 
+builder.Services.AddDistributedMemoryCache(); // Для хранения сессий в памяти
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SameSite = SameSiteMode.None;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+});
+
+
+
 // ✅ Добавляем CORS до builder.Build()
 builder.Services.AddCors(options =>
 {
@@ -22,7 +34,8 @@ builder.Services.AddCors(options =>
     {
         policy.AllowAnyOrigin()
               .AllowAnyMethod()
-              .AllowAnyHeader();
+              .AllowAnyHeader()
+              .AllowCredentials();
     });
 });
 
@@ -37,12 +50,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
                           npgsqlOptions.MapEnum<ServiceClass>("service_class");
                           npgsqlOptions.MapEnum<UserPermission>("user_permission");
                       });
-
-
 });
 
 var app = builder.Build();
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -52,8 +62,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseSession();       
 app.UseCors("AllowAll");
-
+app.UseRouting();       
 app.UseAuthorization();
 
 app.MapControllers();
