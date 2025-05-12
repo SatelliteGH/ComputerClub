@@ -43,38 +43,44 @@ export default {
     }
   },
   methods: {
-    async handleLogin() {
-      try {
-        const response = await axios.post('http://localhost:5144/api/auth/login', {
-          email: this.email,
-          password: this.password
-        });
-        localStorage.setItem('userEmail',  this.email)
+   async handleLogin() { 
+  try {
+    const response = await axios.post('http://localhost:5144/api/auth/login', {
+      email: this.email,
+      password: this.password
+    });
+    localStorage.setItem('userEmail', this.email);
 
+    this.loginMsg = response.data;
+    this.messageColor = 'lightgreen';
 
-        this.loginMsg = response.data;
-        this.messageColor = 'lightgreen';
+    try {
+      const permResponse = await axios.get(`http://localhost:5144/api/userpermission/get/${this.email}`);
+      const role = permResponse.data;
+      localStorage.setItem('accessLevel', role);
 
-        setTimeout(() => {
+      setTimeout(() => {
+        if (role === 'Admin') {
+          this.$router.push('/account/admin');
+        } else if (role === 'Manager') {
+          this.$router.push('/account/manager');
+        } else {
           this.$router.push('/account');
-        }, 1000);
-      } catch (error) {
-        this.loginMsg = error.response?.data || 'Login failed';
-        this.messageColor = 'red';
-      }
+        }
+      }, 1000);
 
-      try {
-        const response = await axios.get(`http://localhost:5144/api/userpermission/get/${this.email}`)
-        localStorage.setItem('accessLevel', response.data)
+    } catch (error) {
+      this.loginMsg = error.response?.data || 'Ошибка получения прав доступа';
+      this.messageColor = 'red';
+    }
 
-      } catch (error) {
-        this.loginMsg = error.response?.data || 'Login failed';
-        this.messageColor = 'red';
-      }
+  } catch (error) {
+    this.loginMsg = error.response?.data || 'Login failed';
+    this.messageColor = 'red';
+  }
 
-      this.password = '';
-    },
-
+  this.password = '';
+},
     async handleForgotPassword() {
       if (!this.email) {
         this.forgotMsg = 'Please enter your email above';

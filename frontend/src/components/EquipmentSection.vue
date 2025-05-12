@@ -1,5 +1,5 @@
 <template>
-  <section class="equipment-section">
+  <section class="equipment-section" id="equipment">
     <h2 class="title">ОБОРУДОВАНИЕ</h2>
     <div class="equipment-grid">
       <div
