@@ -38,7 +38,7 @@
       <PricingTable v-if="selectedClub" :clubId="selectedClub.id" />
     </section>
 
-    <EquipmentSection />
+    <EquipmentSection id="equipment"/>
 
     <section id="contacts" class="content-section-contacts fade-in">
       <h1>Контакты клуба</h1>
