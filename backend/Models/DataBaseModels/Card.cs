@@ -17,5 +17,5 @@ public class Card
     [Column("wallet_id")]
     public int WalletId { get; set; }
 
-    public Wallet Wallet { get; set; }
+    public Wallet? Wallet { get; set; }
 }

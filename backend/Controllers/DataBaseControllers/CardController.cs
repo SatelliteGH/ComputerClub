@@ -43,6 +43,23 @@ public class CardController : ControllerBase
     }
 
 
+    [HttpGet("wallet/{walletId}")]
+    public async Task<ActionResult<IEnumerable<Card>>> GetCardsByWallet(int walletId)
+    {
+        var walletExists = await _context.Wallets.AnyAsync(w => w.Id == walletId);
+        if (!walletExists)
+        {
+            return NotFound($"Wallet with ID {walletId} does not exist.");
+        }
+
+        var cards = await _context.Cards
+                                  .Where(c => c.WalletId == walletId)
+                                  .ToListAsync();
+
+        return Ok(cards);
+    }
+
+
     [HttpPost]
     public async Task<ActionResult<Card>> CreateCard([FromBody] Card card)
     {

@@ -1,10 +1,10 @@
 using club_backend.Data;
 using club_backend.Models.DataBase;
+using club_backend.Models.RequestModels.Payment;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace club_backend.Controllers.DataBaseControllers;
-
 
 [Route("api/[controller]")]
 [ApiController]
@@ -75,6 +75,30 @@ public class WalletController : ControllerBase
         }
 
         return NoContent();
+    }
+
+
+    [HttpPost("top-up/{walletId}")]
+    public async Task<IActionResult> TopUpWallet(int walletId, [FromBody] AmountRequest amountRequest)
+    {
+        if (amountRequest.Amount <= 0)
+        {
+            return BadRequest("Negative amount is not allowed.");
+        }
+
+        var wallet = await _context.Wallets.FirstOrDefaultAsync(w => w.Id == walletId);
+
+        if (wallet == null)
+        {
+            return NotFound("Wallet not found.");
+        }
+
+        wallet.Balance += amountRequest.Amount;
+
+        _context.Wallets.Update(wallet);
+        await _context.SaveChangesAsync();
+
+        return Ok(new { message = "Balance updated.", balance = wallet.Balance });
     }
 
 

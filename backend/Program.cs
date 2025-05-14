@@ -65,7 +65,7 @@ app.UseHttpsRedirection();
 
 app.UseSession();       
 app.UseCors("AllowAll");
-app.UseRouting();       
+app.UseRouting();
 app.UseAuthorization();
 
 app.MapControllers();

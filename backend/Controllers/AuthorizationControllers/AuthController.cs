@@ -87,9 +87,11 @@ public class AuthController : ControllerBase
             PasswordHash = HashUtility.GenerateHash(registerRequest.PasswordHash),
             IsEmailVerified = false,
             VerificationCodeSentAt = DateTime.UtcNow,
+            Wallet = new Wallet()
         };
 
         _verificationCodeService.StoreCode(registerRequest.Email, verificationCode);
+        Console.WriteLine($"Verification code for {registerRequest.Email}: {verificationCode}");
 
         _context.Users.Add(user);
         await _context.SaveChangesAsync();

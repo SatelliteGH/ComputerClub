@@ -2,11 +2,7 @@
   <div class="dashboard">
     <h1>Личный кабинет {{ email }}</h1>
 
-    <div class="section wallet">
-      <h2>💰 Баланс кошелька</h2>
-      <p>Текущий баланс: <strong>120.00 руб.</strong></p>
-      <button class="main-btn">Пополнить</button>
-    </div>
+    <WalletSection v-if="email" :userEmail="email" />
 
     <div class="section actions">
       <h2>🔒 Управление аккаунтом</h2>
@@ -25,7 +21,8 @@
         <select class="input-field" v-model="bookingTime" required @focus="generateTimeOptions">
           <option v-for="option in timeOptions" :key="option" :value="option">{{ option }}</option>
         </select>
-          <input type="number" class="input-field" v-model.number="bookingHours" placeholder="Количество часов" min="1" max="12" required>
+        <input type="number" class="input-field" v-model.number="bookingHours" placeholder="Количество часов" min="1"
+          max="12" required>
         <button type="submit" class="main-btn">Забронировать</button>
       </form>
       <p class="status-msg" :style="{ color: bookingMsgColor }">{{ bookingMsg }}</p>
@@ -47,7 +44,7 @@
       </table>
     </div>
 
-    <div >
+    <div>
       <RouterLink to="/" class="back-button">Вернуться на главную</RouterLink>
       <button class="back-button" @click="logout">Выйти</button>
     </div>
@@ -56,6 +53,7 @@
 </template>
 
 <script setup>
+import WalletSection from '@/components/WalletSection/WalletSection.vue';
 import axios from 'axios'
 import { ref, computed, onMounted } from 'vue'
 
@@ -155,24 +153,21 @@ const submitBooking = () => {
 
 <script>
 export default
-{
-  methods: {
-    async logout() {
-      try {
-        await axios.post('http://localhost:5144/api/auth/logout', {}, { withCredentials: true })
-        
+  {
+    methods: {
+      async logout() {
+        try {
+          await axios.post('http://localhost:5144/api/auth/logout', {}, { withCredentials: true })
+
+          this.$router.push('/signin')
+        } catch (error) {
+          console.error('Ошибка при выходе:', error)
+        }
         this.$router.push('/signin')
-      } catch (error) {
-        console.error('Ошибка при выходе:', error)
       }
-
-    this.$router.push('/signin')
+    }
   }
-}
-
-}
 
 </script>
 
 <style src='@/assets/styles/account.css'></style>
-  
