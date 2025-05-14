@@ -19,7 +19,7 @@ namespace club_backend.Controllers.DataBaseControllers
 
 
         // Получить все сессии
-        [HttpGet]
+        [HttpGet("short")]
         public async Task<ActionResult<IEnumerable<Session>>> GetSessions()
         {
             var sessions = await _context.Sessions
@@ -27,6 +27,13 @@ namespace club_backend.Controllers.DataBaseControllers
                                          .Include(s => s.Club)
                                          .Include(s => s.User)
                                          .ToListAsync();
+            return Ok(sessions);
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Session>>> GetSessionsShort()
+        {
+            var sessions = await _context.Sessions.ToListAsync();
             return Ok(sessions);
         }
 
