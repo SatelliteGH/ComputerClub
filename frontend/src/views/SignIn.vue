@@ -55,24 +55,24 @@ export default {
     this.messageColor = 'lightgreen';
 
     try {
-      const permResponse = await axios.get(`http://localhost:5144/api/userpermission/get/${this.email}`);
-      const role = permResponse.data;
-      localStorage.setItem('accessLevel', role);
+  const permResponse = await axios.get(`http://localhost:5144/api/userpermission/get/${this.email}`);
+  const role = permResponse.data;
+  localStorage.setItem('accessLevel', role);
 
-      setTimeout(() => {
-        if (role === 'Admin') {
-          this.$router.push('/account/admin');
-        } else if (role === 'Manager') {
-          this.$router.push('/account/manager');
-        } else {
-          this.$router.push('/account');
-        }
-      }, 1000);
-
-    } catch (error) {
-      this.loginMsg = error.response?.data || 'Ошибка получения прав доступа';
-      this.messageColor = 'red';
+  setTimeout(() => {
+    if (role === 'Admin') {
+      this.$router.push('/account/admin');
+    } else if (role === 'Manager') {
+      this.$router.push('/account/manager');
+    } else {
+      this.$router.push('/account');
     }
+  }, 1000);
+
+} catch (error) {
+  this.loginMsg = error.response?.data || 'Ошибка получения прав доступа';
+  this.messageColor = 'red';
+}
 
   } catch (error) {
     this.loginMsg = error.response?.data || 'Login failed';

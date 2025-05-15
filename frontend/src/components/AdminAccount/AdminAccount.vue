@@ -39,20 +39,25 @@
     <div v-else>
       <p class="loading-text">Загрузка пользователей...</p>
     </div>
+
+    <h2 class="panel-title" style="margin-top: 40px;">Редактирование стоимости</h2>
+    <PricingTable :clubId="selectedClubId" :isAdmin="true" />
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
+import PricingTable from '@/components/PricingTable.vue'
 
 const users = ref([])
+const selectedClubId = 1
 
 const loadUsers = async () => {
   try {
     const res = await axios.get('http://localhost:5144/api/userpermission/all', {
-  withCredentials: true
-})
+      withCredentials: true
+    })
     users.value = res.data
   } catch (err) {
     console.error('Ошибка загрузки пользователей:', err)
@@ -74,10 +79,10 @@ const setPermission = async (userId, newPermission) => {
       `http://localhost:5144/api/userpermission/set/${userId}?permission=${newPermission}`,
       {},
       { withCredentials: true }
-    );
-    await loadUsers();
+    )
+    await loadUsers()
   } catch (err) {
-    console.error('Ошибка изменения прав:', err);
+    console.error('Ошибка изменения прав:', err)
   }
 }
 
@@ -90,9 +95,7 @@ const translateRole = (role) => {
   }
 }
 
-onMounted(() => {
-  loadUsers()
-})
+onMounted(loadUsers)
 </script>
 
 <style src="./AdminAccountStyle.css" scoped></style>
