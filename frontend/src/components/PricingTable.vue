@@ -25,34 +25,19 @@
 
               <template v-if="isAdmin">
                 <td>
-                  <input
-                    type="number"
-                    min="0"
-                    :placeholder="formatPrice(period.classes[0])"
-                    :value="editedPrices[period.time]?.[0] || ''"
-                    @input="onInput(period.time, 0, $event.target.value)"
-                    class="price-input"
-                  />
+                  <input type="number" min="0" :placeholder="formatPrice(period.classes[0])"
+                    :value="editedPrices[period.time]?.[0] || ''" @input="onInput(period.time, 0, $event.target.value)"
+                    class="price-input" />
                 </td>
                 <td>
-                  <input
-                    type="number"
-                    min="0"
-                    :placeholder="formatPrice(period.classes[1])"
-                    :value="editedPrices[period.time]?.[1] || ''"
-                    @input="onInput(period.time, 1, $event.target.value)"
-                    class="price-input"
-                  />
+                  <input type="number" min="0" :placeholder="formatPrice(period.classes[1])"
+                    :value="editedPrices[period.time]?.[1] || ''" @input="onInput(period.time, 1, $event.target.value)"
+                    class="price-input" />
                 </td>
                 <td>
-                 <input
-                    type="number"
-                    min="0"
-                    :placeholder="formatPrice(period.classes[2])"
-                    :value="editedPrices[period.time]?.[2] || ''"
-                    @input="onInput(period.time, 2, $event.target.value)"
-                    class="price-input"
-                  />
+                  <input type="number" min="0" :placeholder="formatPrice(period.classes[2])"
+                    :value="editedPrices[period.time]?.[2] || ''" @input="onInput(period.time, 2, $event.target.value)"
+                    class="price-input" />
                 </td>
               </template>
 
@@ -70,7 +55,7 @@
           </tbody>
         </table>
       </div>
-      <div class="pricing-image-circle" v-if="!isAdmin">
+      <div class="pricing-image-circle" v-if="!isAdmin && showImage">
         <img src="@/assets/img/banner-pricing.png" alt="MikuGame Pricing" />
       </div>
     </div>
@@ -87,6 +72,11 @@ export default {
       type: Number,
       required: true
     },
+    showImage:
+    {
+      type: Boolean,
+      default: true
+    },
     isAdmin: {
       type: Boolean,
       default: false
@@ -100,14 +90,14 @@ export default {
       selectedClubId: this.clubId,
     }
   },
- watch: {
-  selectedClubId: {
-    immediate: true,
-    handler(newId) {
-      if (newId) this.loadPricesForClub(newId)
+  watch: {
+    clubId: {
+      immediate: true,
+      handler(newId) {
+        if (newId) this.loadPricesForClub(newId)
+      }
     }
-  }
-},
+  },
   methods: {
     async loadPricesForClub(clubId) {
       try {
@@ -172,11 +162,11 @@ export default {
     },
 
     onInput(timeKey, classId, value) {
-  if (!this.editedPrices[timeKey]) {
-    this.editedPrices[timeKey] = {};
-  }
-  this.editedPrices[timeKey][classId] = value;
-},
+      if (!this.editedPrices[timeKey]) {
+        this.editedPrices[timeKey] = {};
+      }
+      this.editedPrices[timeKey][classId] = value;
+    },
 
     formatPrice(val) {
       return val !== null ? `${val} руб.` : '—'
