@@ -28,4 +28,9 @@ public class User
 
     [Column("verification_code_sent_at")]
     public DateTime? VerificationCodeSentAt { get; set; }
+
+    [ForeignKey("wallet_id")]
+    [Column("wallet_id")]
+    public int? WalletId { get; set; }
+    public Wallet? Wallet { get; set; }
 }

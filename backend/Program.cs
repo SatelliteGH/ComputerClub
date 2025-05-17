@@ -33,11 +33,12 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowAll", policy =>
     {
         policy.WithOrigins("http://localhost:5173")
-              .AllowAnyMethod()
               .AllowAnyHeader()
+              .AllowAnyMethod()
               .AllowCredentials();
     });
 });
+
 
 NpgsqlConnection.GlobalTypeMapper.MapEnum<ServiceClass>();
 NpgsqlConnection.GlobalTypeMapper.MapEnum<UserPermission>();
@@ -64,7 +65,7 @@ app.UseHttpsRedirection();
 
 app.UseSession();       
 app.UseCors("AllowAll");
-app.UseRouting();       
+app.UseRouting();
 app.UseAuthorization();
 
 app.MapControllers();

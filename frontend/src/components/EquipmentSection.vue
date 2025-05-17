@@ -79,6 +79,7 @@ onMounted(async () => {
   font-size: 2.5rem;
   color: #00bfff;
   margin-bottom: 2rem;
+  margin-top: 0;
 }
 
 .equipment-grid {

@@ -2,11 +2,7 @@
   <div class="dashboard">
     <h1>Личный кабинет {{ email }}</h1>
 
-    <div class="section wallet">
-      <h2>💰 Баланс кошелька</h2>
-      <p>Текущий баланс: <strong>120.00 руб.</strong></p>
-      <button class="main-btn">Пополнить</button>
-    </div>
+    <WalletSection v-if="email" :userEmail="email" />
 
     <div class="section actions">
       <h2>🔒 Управление аккаунтом</h2>
@@ -48,6 +44,7 @@
 </template>
 
 <script setup>
+import WalletSection from '@/components/WalletSection/WalletSection.vue';
 import axios from 'axios'
 import { ref, computed, onMounted } from 'vue'
 import BookingSection from '@/components/BookingSection/BookingSection.vue'

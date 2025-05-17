@@ -22,7 +22,19 @@ const routes = [
     name: 'account',
     component: () => import('@/views/Account.vue'),
     meta: { requiresAuth: true }
-  }
+  },
+  {
+  path: '/account/manager',
+  name: 'managerAccount',
+  component: () => import('@/views/Account.vue'),
+  meta: { requiresAuth: true }
+},
+{
+  path: '/account/admin',
+  name: 'adminAccount',
+  component: () => import('@/components/AdminAccount/AdminAccount.vue'),
+  meta: { requiresAuth: true }
+}
 ]
 
 const router = createRouter({

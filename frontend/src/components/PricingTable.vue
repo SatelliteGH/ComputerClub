@@ -1,35 +1,83 @@
 <template>
-    <section class="pricing-banner">
-      <div class="pricing-container">
-        <div class="pricing-table">
-          <h2 class="table-heading">💸 Стоимость</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Время</th>
-                <th>Общий</th>
-                <th>VIP / VIP 2</th>
-                <th>Super VIP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(period, index) in groupedPeriods" :key="index">
-                <td>{{ period.time }}</td>
+  <section class="pricing-banner">
+    <div class="pricing-container">
+      <div class="pricing-table">
+        <h2 class="table-heading">💸 Стоимость</h2>
+        <div v-if="isAdmin" class="club-selector">
+          <label for="club-select">Выберите клуб:</label>
+          <select id="club-select" v-model="selectedClubId" @change="loadPricesForClub(selectedClubId)">
+            <option :value="1">Клуб 1</option>
+            <option :value="2">Клуб 2</option>
+          </select>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Время</th>
+              <th>Общий</th>
+              <th>VIP / VIP 2</th>
+              <th>Super VIP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(period, index) in groupedPeriods" :key="index">
+              <td>{{ period.time }}</td>
+
+              <template v-if="isAdmin">
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    :placeholder="formatPrice(period.classes[0])"
+                    :value="editedPrices[period.time]?.[0] || ''"
+                    @input="onInput(period.time, 0, $event.target.value)"
+                    class="price-input"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    :placeholder="formatPrice(period.classes[1])"
+                    :value="editedPrices[period.time]?.[1] || ''"
+                    @input="onInput(period.time, 1, $event.target.value)"
+                    class="price-input"
+                  />
+                </td>
+                <td>
+                 <input
+                    type="number"
+                    min="0"
+                    :placeholder="formatPrice(period.classes[2])"
+                    :value="editedPrices[period.time]?.[2] || ''"
+                    @input="onInput(period.time, 2, $event.target.value)"
+                    class="price-input"
+                  />
+                </td>
+              </template>
+
+              <template v-else>
                 <td>{{ formatPrice(period.classes[0]) }}</td>
                 <td>{{ formatPrice(period.classes[1]) }}</td>
                 <td>{{ formatPrice(period.classes[2]) }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="pricing-image-circle">
-          <img src="@/assets/img/banner-pricing.png" alt="MikuGame Pricing" />
-        </div>
+              </template>
+            </tr>
+            <tr v-if="isAdmin">
+              <td colspan="4" style="text-align: center; padding-top: 16px;">
+                <button @click="savePrices" class="save-button">Сохранить</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </section>
-  </template>
-  
-  <script>
+      <div class="pricing-image-circle" v-if="!isAdmin">
+        <img src="@/assets/img/banner-pricing.png" alt="MikuGame Pricing" />
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
 import axios from 'axios'
 
 export default {
@@ -38,45 +86,46 @@ export default {
     clubId: {
       type: Number,
       required: true
+    },
+    isAdmin: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
     return {
       pricingData: [],
-      groupedPeriods: []
+      groupedPeriods: [],
+      editedPrices: {},
+      selectedClubId: this.clubId,
     }
   },
-  watch: {
-    clubId: {
-      immediate: true,
-      handler(newClubId) {
-        if (newClubId) this.loadPricesForClub(newClubId)
-      }
+ watch: {
+  selectedClubId: {
+    immediate: true,
+    handler(newId) {
+      if (newId) this.loadPricesForClub(newId)
     }
-  },
-  methods: {
-    async loadPricesForClub(clubId) {
-  try {
-    // 1. Получаем список ID услуг
-    const serviceRes = await axios.get(`http://localhost:5144/api/ClubService/GetServicesId/${clubId}`)
-    const serviceIds = serviceRes.data
-    if (!Array.isArray(serviceIds) || serviceIds.length === 0) return
-
-    // 2. Получаем данные по каждой услуге отдельно
-    const promises = serviceIds.map(id =>
-      axios.get(`http://localhost:5144/api/Services/${id}`)
-    )
-    const serviceResponses = await Promise.all(promises)
-
-    // 3. Извлекаем только данные
-    this.pricingData = serviceResponses.map(res => res.data)
-    this.pricingData.sort((a, b) => a.timePeriod.startTime.localeCompare(b.timePeriod.startTime))
-    this.groupByTimePeriod()
-
-  } catch (err) {
-    console.error('Ошибка загрузки цен:', err)
   }
 },
+  methods: {
+    async loadPricesForClub(clubId) {
+      try {
+        const serviceRes = await axios.get(`http://localhost:5144/api/ClubService/GetServicesId/${clubId}`)
+        const serviceIds = serviceRes.data
+        if (!Array.isArray(serviceIds) || serviceIds.length === 0) return
+
+        const promises = serviceIds.map(id =>
+          axios.get(`http://localhost:5144/api/Services/${id}`)
+        )
+        const serviceResponses = await Promise.all(promises)
+        this.pricingData = serviceResponses.map(res => res.data)
+        this.pricingData.sort((a, b) => a.timePeriod.startTime.localeCompare(b.timePeriod.startTime))
+        this.groupByTimePeriod()
+      } catch (err) {
+        console.error('Ошибка загрузки цен:', err)
+      }
+    },
 
     groupByTimePeriod() {
       const map = new Map()
@@ -95,6 +144,40 @@ export default {
       this.groupedPeriods = Array.from(map.values())
     },
 
+    async savePrices() {
+      try {
+        for (const [timeKey, classPrices] of Object.entries(this.editedPrices)) {
+          for (const [classId, newPrice] of Object.entries(classPrices)) {
+            if (!newPrice && newPrice !== 0) continue;
+
+            const entry = this.pricingData.find(e =>
+              `${e.timePeriod.startTime}–${e.timePeriod.endTime}` === timeKey &&
+              e.serviceClass === Number(classId)
+            )
+
+            if (entry) {
+              await axios.put(`http://localhost:5144/api/Services/${entry.id}`, {
+                ...entry,
+                price: Number(newPrice)
+              }, { withCredentials: true })
+            }
+          }
+        }
+
+        this.editedPrices = {}
+        await this.loadPricesForClub(this.clubId)
+      } catch (err) {
+        console.error('Ошибка сохранения цен:', err)
+      }
+    },
+
+    onInput(timeKey, classId, value) {
+  if (!this.editedPrices[timeKey]) {
+    this.editedPrices[timeKey] = {};
+  }
+  this.editedPrices[timeKey][classId] = value;
+},
+
     formatPrice(val) {
       return val !== null ? `${val} руб.` : '—'
     }
@@ -102,7 +185,6 @@ export default {
 }
 </script>
 
-  
 <style scoped>
 .pricing-banner {
   display: flex;
@@ -164,7 +246,8 @@ table {
   margin-top: 20px;
 }
 
-th, td {
+th,
+td {
   border-bottom: 1px solid #333;
   padding: 12px;
   text-align: left;
@@ -173,5 +256,30 @@ th, td {
 
 th {
   color: cyan;
+}
+
+.price-input {
+  width: 60px;
+  padding: 4px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background-color: #111;
+  color: cyan;
+  text-align: center;
+}
+
+.save-button {
+  padding: 10px 20px;
+  border: none;
+  background-color: cyan;
+  color: black;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.save-button:hover {
+  background-color: #00b0b0;
 }
 </style>

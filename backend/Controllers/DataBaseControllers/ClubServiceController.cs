@@ -69,5 +69,17 @@ namespace club_backend.Controllers.DataBaseControllers
 
             return NoContent();
         }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateService(int id, [FromBody] Service updated)
+        {
+            var service = await _context.Services.FindAsync(id);
+            if (service == null) return NotFound();
+
+            service.Price = updated.Price;
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
     }
 }

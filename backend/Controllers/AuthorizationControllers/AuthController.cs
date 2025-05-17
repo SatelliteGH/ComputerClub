@@ -55,7 +55,16 @@ public class AuthController : ControllerBase
     {
         var existingUser = await _context.Users
                                          .FirstOrDefaultAsync(u => u.Email == registerRequest.Email);
-        if (existingUser != null && !existingUser.IsEmailVerified)
+
+        bool userExists = existingUser != null;
+        bool userIsVerified = userExists && existingUser.IsEmailVerified;
+
+        if (userExists && userIsVerified)
+        {
+            return BadRequest("User is already registered and verified.");
+        }
+
+        if (userExists && !userIsVerified)
         {
             if (existingUser.VerificationCodeSentAt.HasValue &&
                 existingUser.VerificationCodeSentAt.Value.AddMinutes(10) < DateTime.UtcNow)
@@ -71,7 +80,6 @@ public class AuthController : ControllerBase
         }
 
         string verificationCode = VerificationCodeUtility.GenerateVerificationCode();
-        Console.WriteLine($"Verification code: {verificationCode}");
 
         var user = new User
         {
@@ -79,9 +87,11 @@ public class AuthController : ControllerBase
             PasswordHash = HashUtility.GenerateHash(registerRequest.PasswordHash),
             IsEmailVerified = false,
             VerificationCodeSentAt = DateTime.UtcNow,
+            Wallet = new Wallet()
         };
 
         _verificationCodeService.StoreCode(registerRequest.Email, verificationCode);
+        Console.WriteLine($"Verification code for {registerRequest.Email}: {verificationCode}");
 
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
@@ -115,6 +125,7 @@ public class AuthController : ControllerBase
         return BadRequest("Invalid verification code.");
     }
 
+
     [HttpGet("check-session")]
     public IActionResult CheckSession()
     {
@@ -123,6 +134,7 @@ public class AuthController : ControllerBase
             return Ok();
         return Unauthorized();
     }
+
 
     [HttpPost("logout")]
     public IActionResult Logout()

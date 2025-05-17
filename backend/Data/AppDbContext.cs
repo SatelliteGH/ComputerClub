@@ -10,6 +10,8 @@ public class AppDbContext : DbContext
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
     }
+
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasPostgresEnum<ServiceClass>("public", "service_class");
@@ -27,4 +29,10 @@ public class AppDbContext : DbContext
     public DbSet<Service> Services { get; set; }
     public DbSet<TimePeriod> TimePeriods { get; set; }
     public DbSet<Session> Sessions { get; set; }
+
+    public DbSet<Wallet> Wallets { get; set; }
+
+    public DbSet<Card> Cards { get; set; }
+
+    public DbSet<Transaction> Transactions { get; set; }
 }

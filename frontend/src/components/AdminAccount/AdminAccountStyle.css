@@ -1,0 +1,76 @@
+.admin-panel {
+  padding: 2rem;
+  background-color: #0f0f0f;
+  color: #fff;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+}
+
+.panel-title {
+  font-size: 2rem;
+  color: #00cfff;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.user-table th,
+.user-table td {
+  border: 1px solid #444;
+  padding: 12px;
+  text-align: left;
+}
+
+.user-table th {
+  background-color: #1a1a1a;
+  color: #00cfff;
+}
+
+.user-table tr:nth-child(even) {
+  background-color: #1e1e1e;
+}
+
+.promote-btn {
+  background-color: #00cfff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.promote-btn:hover {
+  background-color: #00aacc;
+}
+
+.demote-btn {
+  background-color: #ff4d4d;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.demote-btn:hover {
+  background-color: #cc0000;
+}
+
+.promote-label {
+  color: #888;
+}
+
+.loading-text {
+  text-align: center;
+  color: #ccc;
+}
