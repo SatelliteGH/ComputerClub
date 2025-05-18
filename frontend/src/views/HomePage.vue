@@ -92,20 +92,29 @@ export default {
       this.selectedClub = club;
     },
 
-  async goToAccountOrSignin() {
-    try {
-      const res = await axios.get('http://localhost:5144/api/auth/check-session', { withCredentials: true })
-        console.log(res.status)
+ async goToAccountOrSignin() {
+  try {
+    const res = await axios.get('http://localhost:5144/api/auth/check-session', { withCredentials: true })
 
-      if (res.status === 200) {
-        this.$router.push('/account')
+    if (res.status === 200) {
+      const role = localStorage.getItem('accessLevel')
+
+      if (role === 'Admin') {
+        this.$router.push('/account/admin')
+      } else if (role === 'Manager') {
+        this.$router.push('/account/manager')
       } else {
-        this.$router.push('/signin')
+        this.$router.push('/account')
       }
-    } catch (e) {
+
+    } else {
       this.$router.push('/signin')
     }
+  } catch (e) {
+    this.$router.push('/signin')
   }
+}
+
 }
 }
 </script>

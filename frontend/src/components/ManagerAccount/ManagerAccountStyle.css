@@ -1,0 +1,83 @@
+.manager-panel {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #00ffff;
+  text-align: center;
+}
+
+.panel-title {
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px cyan;
+}
+
+.section {
+  margin-bottom: 40px;
+  font-size: 18px;
+}
+
+.button-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.main-btn, .logout-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.main-btn {
+  background-color: cyan;
+  color: black;
+}
+
+.logout-btn {
+  background-color: crimson;
+  color: white;
+}
+
+.session-list {
+  padding: 20px;
+  background-color: #1a1a1a;
+  color: #00ffff;
+}
+
+.filters {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+button {
+  padding: 8px 16px;
+  background-color: cyan;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: black;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #333;
+  text-align: left;
+}

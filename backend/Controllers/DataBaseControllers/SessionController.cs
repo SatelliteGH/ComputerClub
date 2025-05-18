@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using club_backend.Models.DataBase;
 using club_backend.Data;
+using club_backend.Models.DTO;
 
 namespace club_backend.Controllers.DataBaseControllers
 {
@@ -50,20 +51,31 @@ namespace club_backend.Controllers.DataBaseControllers
         }
 
 
-        [HttpPost]
-        public async Task<ActionResult<Session>> CreateSession(Session session)
+        [HttpPost("book")]
+        public async Task<ActionResult> CreateBooking([FromBody] SessionCreateDto dto)
         {
-            if (session == null)
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+            if (user == null) return NotFound("Пользователь не найден");
+
+            var service = await _context.Services
+                .FirstOrDefaultAsync(s => s.ClubId == dto.ClubId && s.ServiceClass == dto.ServiceClass);
+
+            if (service == null) return NotFound("Подходящая услуга не найдена");
+
+           var session = new Session
             {
-                return BadRequest("Invalid data.");
-            }
+                StartTime = DateTime.SpecifyKind(dto.StartTime, DateTimeKind.Utc),
+                EndTime = DateTime.SpecifyKind(dto.StartTime.AddHours(dto.DurationHours), DateTimeKind.Utc),
+                UserId = user.Id,
+                ClubId = dto.ClubId,
+                ServiceId = service.Id,
+            };
 
             _context.Sessions.Add(session);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetSession), new { id = session.Id }, session);
+            return Ok("Сессия успешно создана");
         }
-
 
         // Обновить сессию
         [HttpPut("{id}")]

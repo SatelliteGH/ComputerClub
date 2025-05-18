@@ -11,6 +11,13 @@ public class Service
     [Column("id")]
     public int Id { get; set; }
 
+    [ForeignKey("club_id")]
+    [Column("club_id")]
+    public int ClubId { get; set; }
+
+    public virtual Club Club { get; set; }
+
+
     [ForeignKey("time_period_id")]
     [Column("time_period_id")]
     public int TimePeriodId { get; set; }

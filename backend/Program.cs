@@ -2,20 +2,27 @@ using backend.Models.CustomTypes;
 using club_backend.Data;
 using club_backend.Services;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllers();
+// Add services
+builder.Services
+    .AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<EmailService>();
-builder.Services.AddMemoryCache();
 builder.Services.AddScoped<VerificationCodeService>();
+builder.Services.AddMemoryCache();
+builder.Services.AddDistributedMemoryCache();
 
-builder.Services.AddDistributedMemoryCache(); // Для хранения сессий в памяти
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);
@@ -25,9 +32,7 @@ builder.Services.AddSession(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
 });
 
-
-
-// ✅ Добавляем CORS до builder.Build()
+// ✅ CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -39,22 +44,22 @@ builder.Services.AddCors(options =>
     });
 });
 
-
+// ✅ Enum Mapping
 NpgsqlConnection.GlobalTypeMapper.MapEnum<ServiceClass>();
 NpgsqlConnection.GlobalTypeMapper.MapEnum<UserPermission>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
-                      npgsqlOptions =>
-                      {
-                          npgsqlOptions.MapEnum<ServiceClass>("service_class");
-                          npgsqlOptions.MapEnum<UserPermission>("user_permission");
-                      });
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"), npgsqlOptions =>
+    {
+        npgsqlOptions.MapEnum<ServiceClass>("service_class");
+        npgsqlOptions.MapEnum<UserPermission>("user_permission");
+    });
 });
 
 var app = builder.Build();
-// Configure the HTTP request pipeline.
+
+// Middleware
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -62,12 +67,13 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-app.UseSession();       
+app.UseSession();
 app.UseCors("AllowAll");
 app.UseRouting();
 app.UseAuthorization();
-
-app.MapControllers();
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllers();
+});
 
 app.Run();

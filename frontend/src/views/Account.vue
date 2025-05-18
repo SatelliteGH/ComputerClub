@@ -64,12 +64,12 @@ const passwordMsg = ref('')
 const passwordMsgColor = ref('')
 
 
-const accessLevel = ref(0)
 const email = ref('')
+const accessLevel = ref(0)
 
 onMounted(() => {
+  email.value = localStorage.getItem('userEmail') || ''
   const level = localStorage.getItem('accessLevel')
-  email.value = localStorage.getItem('userEmail')
   if (level !== null) {
     accessLevel.value = parseInt(level)
     console.log(accessLevel.value)
@@ -127,27 +127,49 @@ const generateTimeOptions = () => {
   }
 }
 
-const submitBooking = () => {
+const submitBooking = async () => {
   const now = new Date()
   const selected = new Date(`${bookingDate.value}T${bookingTime.value}`)
+  const startTime = new Date(`${bookingDate.value}T${bookingTime.value}`)
+  const utcStartTime = new Date(startTime.getTime() - startTime.getTimezoneOffset() * 60000).toISOString()
+
+
+  if (!email.value) {
+    bookingMsg.value = 'Email пользователя не найден.'
+    bookingMsgColor.value = 'red'
+    return
+  }
+
   if (selected < now) {
     bookingMsg.value = 'Нельзя бронировать время в прошлом.'
     bookingMsgColor.value = 'red'
     return
   }
 
-  history.value.unshift({
-    date: bookingDate.value,
-    time: bookingTime.value,
-    hours: bookingHours.value
-  })
+  try {
+    const payload = {
+      email: email.value,
+      startTime: utcStartTime,
+      durationHours: bookingHours.value,
+      clubId: 1,
+      serviceClass: 'Basic'
+    }
 
-  bookingMsg.value = `Бронь на ${bookingHours.value} ч. оформлена на ${bookingDate.value} в ${bookingTime.value}`
-  bookingMsgColor.value = 'lightgreen'
+    console.log('Отправка данных бронирования:', payload)
 
-  bookingDate.value = ''
-  bookingTime.value = ''
-  bookingHours.value = 1
+    const res = await axios.post('http://localhost:5144/api/session/book', payload)
+
+    bookingMsg.value = res.data || 'Бронирование успешно'
+    bookingMsgColor.value = 'lightgreen'
+
+    bookingDate.value = ''
+    bookingTime.value = ''
+    bookingHours.value = 1
+
+  } catch (err) {
+    bookingMsg.value = err.response?.data || 'Ошибка бронирования'
+    bookingMsgColor.value = 'red'
+  }
 }
 </script>
 
@@ -157,7 +179,7 @@ export default
     methods: {
       async logout() {
         try {
-          await axios.post('http://localhost:5144/api/auth/logout', {}, { withCredentials: true })
+          await axios.post('http://localhost:5173/api/auth/logout', {}, { withCredentials: true })
 
           this.$router.push('/signin')
         } catch (error) {

@@ -33,11 +33,5 @@ namespace club_backend.Models.DataBase
         public int UserId { get; set; }
 
         public virtual User User { get; set; }
-
-        [ForeignKey("transaction_id")]
-        [Column("transaction_id")]
-        public int TransactionId { get; set; }
-
-        public virtual Transaction? Transaction { get; set; }
     }
 }
