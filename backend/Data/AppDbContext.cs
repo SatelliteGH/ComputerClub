@@ -24,8 +24,10 @@ public class AppDbContext : DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<Club> Clubs { get; set; }
     public DbSet<Contact> Contacts { get; set; }
-    public DbSet<ClubService> ClubServices { get; set; }
+    public DbSet<ClubServices> ClubServices { get; set; }
     public DbSet<Computer> Computers { get; set; }
+    public DbSet<ServiceTypes> ServiceTypes { get; set; }
+
     public DbSet<Service> Services { get; set; }
     public DbSet<TimePeriod> TimePeriods { get; set; }
     public DbSet<Session> Sessions { get; set; }

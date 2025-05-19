@@ -16,11 +16,11 @@ namespace club_backend.Models.DataBase
         [Column("end_time")]
         public DateTime EndTime { get; set; }
 
-        [ForeignKey("service_id")]
-        [Column("service_id")]
-        public int ServiceId { get; set; }
+        [ForeignKey("service_type_id")]
+        [Column("service_type_id")]
+        public int ServiceTypeId { get; set; }
 
-        public virtual Service? Service { get; set; }
+        public virtual ServiceTypes? ServiceType { get; set; }
 
         [ForeignKey("club_id")]
         [Column("club_id")]

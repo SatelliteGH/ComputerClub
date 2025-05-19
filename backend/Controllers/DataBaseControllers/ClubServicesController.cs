@@ -7,19 +7,19 @@ namespace club_backend.Controllers.DataBaseControllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ClubServiceController : ControllerBase
+    public class ClubServicesController : ControllerBase
     {
         private readonly AppDbContext _context;
 
 
-        public ClubServiceController(AppDbContext context)
+        public ClubServicesController(AppDbContext context)
         {
             _context = context;
         }
 
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ClubService>>> GetClubServices()
+        public async Task<ActionResult<IEnumerable<ClubServices>>> GetClubServicePrices()
         {
             return await _context.ClubServices
                                  .ToListAsync();
@@ -42,13 +42,13 @@ namespace club_backend.Controllers.DataBaseControllers
                                  .ToListAsync();
         }
         [HttpPost]
-        public async Task<ActionResult<ClubService>> CreateClubService(ClubService clubService)
+        public async Task<ActionResult<ClubServices>> CreateClubService(ClubServices clubServices)
         {
-            _context.ClubServices.Add(clubService);
+            _context.ClubServices.Add(clubServices);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction(nameof(CreateClubService),
-                                   new { clubId = clubService.ClubId, serviceId = clubService.ServiceId }, clubService);
+                                   new { clubId = clubServices.ClubId, serviceId = clubServices.ServiceId }, clubServices);
         }
 
 
@@ -65,18 +65,6 @@ namespace club_backend.Controllers.DataBaseControllers
             }
 
             _context.ClubServices.Remove(clubService);
-            await _context.SaveChangesAsync();
-
-            return NoContent();
-        }
-
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateService(int id, [FromBody] Service updated)
-        {
-            var service = await _context.Services.FindAsync(id);
-            if (service == null) return NotFound();
-
-            service.Price = updated.Price;
             await _context.SaveChangesAsync();
 
             return NoContent();

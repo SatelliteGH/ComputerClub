@@ -273,7 +273,7 @@ const loadSessions = async () => {
 
 const loadClubServices = async () => {
   try {
-    const res = await axios.get(`http://localhost:5144/api/ClubService/GetServicesId/${selectedClub.value.id}`)
+    const res = await axios.get(`http://localhost:5144/api/ClubServices/GetServicesId/${selectedClub.value.id}`)
     const serviceIds = res.data
     const services = await Promise.all(serviceIds.map(id =>
       axios.get(`http://localhost:5144/api/Services/${id}`).then(res => res.data)

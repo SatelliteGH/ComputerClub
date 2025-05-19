@@ -23,7 +23,7 @@ namespace club_backend.Controllers.DataBaseControllers
         public async Task<ActionResult<IEnumerable<Session>>> GetSessions()
         {
             var sessions = await _context.Sessions
-                                         .Include(s => s.Service)
+                                         .Include(s => s.ServiceType)
                                          .Include(s => s.Club)
                                          .Include(s => s.User)
                                          .ToListAsync();
@@ -43,7 +43,7 @@ namespace club_backend.Controllers.DataBaseControllers
         public async Task<ActionResult<Session>> GetSession(int id)
         {
             var session = await _context.Sessions
-                                        .Include(s => s.Service)
+                                        .Include(s => s.ServiceType)
                                         .Include(s => s.Club)
                                         .Include(s => s.User)
                                         .FirstOrDefaultAsync(s => s.Id == id);

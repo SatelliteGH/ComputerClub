@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace club_backend.Models.DataBase;
 
 [Table("club_services")]
-public class ClubService
+public class ClubServices
 {
     [Key]
     [Column("id")]
