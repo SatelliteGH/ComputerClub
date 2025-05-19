@@ -1,14 +1,14 @@
 <template>
   <AuthLayout>
     <div class="login-box">
-      <h2>Login to your account</h2>
+      <h2>Вход в аккаунт</h2>
 
       <form @submit.prevent="handleLogin">
         <input type="text" placeholder="Email" class="input-field" v-model="email" required />
         <input type="password" placeholder="Password" class="input-field" v-model="password" required />
 
         <div class="forgot-password" @click="handleForgotPassword">
-          Forgot password?
+          Забыли пароль?
         </div>
 
         <button type="submit" class="main-btn">Sign In</button>
@@ -18,9 +18,9 @@
       <p v-if="loginMsg" :style="{ color: messageColor }">{{ loginMsg }}</p>
 
       <div class="register-link">
-        Don’t have an account? <router-link to="/signup">Sign Up</router-link>
+        Нет аккаунта? <router-link to="/signup">Зарегистрироваться</router-link>
       </div>
-      <div class="back-link"><router-link to="/">Back to home page</router-link></div>
+      <div class="back-link"><router-link to="/">На главную</router-link></div>
     </div>
   </AuthLayout>
 </template>
@@ -67,10 +67,10 @@ export default {
     } else {
       this.$router.push('/account');
     }
-  }, 1000);
+  }, 350);
 
 } catch (error) {
-  this.loginMsg = error.response?.data || 'Ошибка получения прав доступа';
+  this.loginMsg = error.response?.data || 'Acess denied';
   this.messageColor = 'red';
 }
 
@@ -83,7 +83,7 @@ export default {
 },
     async handleForgotPassword() {
       if (!this.email) {
-        this.forgotMsg = 'Please enter your email above';
+        this.forgotMsg = 'Введите почту для восстановления';
         this.forgotColor = 'orange';
         return;
       }
@@ -96,7 +96,7 @@ export default {
         this.forgotMsg = response.data;
         this.forgotColor = 'lightgreen';
       } catch (error) {
-        this.forgotMsg = error.response?.data || 'Failed to send reset email';
+        this.forgotMsg = error.response?.data || 'Ошибка отправки сообщения';
         this.forgotColor = 'red';
       }
     }

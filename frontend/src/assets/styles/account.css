@@ -34,11 +34,14 @@
       margin-bottom: 10px;
   }
 
-  .wallet, .history, .actions, .booking {
+  .wallet,
+  .history,
+  .actions,
+  .booking {
       background-color: #111;
       padding: 20px;
       border-radius: 10px;
-      box-shadow: 0 0 15px rgba(0,255,255,0.1);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
   }
 
   .input-field {
@@ -71,7 +74,8 @@
       margin-top: 10px;
   }
 
-  table th, table td {
+  table th,
+  table td {
       border: 1px solid #444;
       padding: 10px;
       text-align: left;
@@ -110,4 +114,10 @@
 
   .back-button:hover {
       background-color: #00bcd4;
+  }
+
+  .navigation {
+      display: flex;
+      justify-content: center;
+      align-items: center;
   }

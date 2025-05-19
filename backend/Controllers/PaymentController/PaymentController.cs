@@ -47,7 +47,7 @@ public class PaymentController : ControllerBase
     {
         if (request == null)
         {
-            return BadRequest("Incorrect request.");
+            return BadRequest("Incorrect request.");////
         }
 
         if(request.Amount <= 0)

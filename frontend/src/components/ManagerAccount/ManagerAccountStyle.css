@@ -99,3 +99,9 @@ td {
 .back-button:hover {
   background-color: #00bcd4;
 }
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

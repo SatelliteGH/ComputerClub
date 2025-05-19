@@ -1,30 +1,30 @@
 <template>
   <AuthLayout>
     <div class="register-box">
-      <h2>Sign Up</h2>
+      <h2>Регистрация</h2>
 
       <form v-if="step === 1" @submit.prevent="handleRegister">
         <input type="email" placeholder="Email" class="input-field" v-model="email" required />
         <input type="password" placeholder="Password" class="input-field" v-model="password" required />
-        <button type="submit" class="main-btn">Register</button>
+        <button type="submit" class="main-btn">Зарегистрироваться</button>
       </form>
 
       <form v-if="step === 2" @submit.prevent="handleVerifyCode">
   <VerificationCodeInput v-model="verificationCode" />
-  <button type="submit" class="main-btn">Confirm code</button>
+  <button type="submit" class="main-btn">Подтвердить код</button>
 </form>
       <p :style="{ color: messageColor }">{{ registerMsg }}</p>
       <div class="back-link" v-if="step === 1">
-        Already have an account? <router-link to="/signin">Sing In</router-link>
+        Уже есть аккаунт? <router-link to="/signin">Войти</router-link>
       </div>
-      <div class="back-link"><router-link to="/">Back to home page</router-link></div>
+      <div class="back-link"><router-link to="/">На главную</router-link></div>
     </div>
   </AuthLayout>
 </template>
 
 <script>
 import AuthLayout from '@/layouts/AuthLayout.vue'
-import VerificationCodeInput from '@/components/VerificationCodeInput.vue';
+import VerificationCodeInput from '@/components/VerificationCodeInput/VerificationCodeInput.vue';
 import axios from 'axios';
 
 export default {
