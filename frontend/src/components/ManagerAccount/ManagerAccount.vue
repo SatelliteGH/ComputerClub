@@ -4,63 +4,19 @@
 
     <div class="section">
       <p>Добро пожаловать, менеджер!</p>
-      <div class="session-list">
-    <h2>Список сессий</h2>
-
-    <div class="filters">
-      <label>
-        Клуб:
-        <select v-model="selectedClubId">
-          <option value="">Все</option>
-          <option v-for="club in clubs" :key="club.id" :value="club.id">{{ club.name }}</option>
-        </select>
-      </label>
-
-      <label>
-        С:
-        <input type="date" v-model="startDate" />
-      </label>
-
-      <label>
-        По:
-        <input type="date" v-model="endDate" />
-      </label>
-
-      <button @click="fetchSessions">Применить</button>
     </div>
-
-    <table v-if="filteredSessions.length">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Пользователь</th>
-          <th>Клуб</th>
-          <th>Услуга</th>
-          <th>Начало</th>
-          <th>Конец</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="session in filteredSessions" :key="session.id">
-          <td>{{ session.id }}</td>
-          <td>{{ session.user?.email }}</td>
-          <td>{{ session.club?.name }}</td>
-          <td>{{ session.service?.name }}</td>
-          <td>{{ formatDate(session.startTime) }}</td>
-          <td>{{ formatDate(session.endTime) }}</td>
-        </tr>
-      </tbody>
-    </table>
-    <p v-else>Нет сессий по заданным параметрам.</p>
-  </div>
-    </div>
-
-    <div class="button-group">
-      <button class="main-btn" @click="goHome"> На главную</button>
-      <button class="logout-btn" @click="logout"> Выйти</button>
+    <h2 class="panel-title" style="margin-top: 40px;">Редактирование стоимости</h2>
+    <PricingTable :clubId="selectedClubId" :isAdmin="true" />
+    <div class="navigation">
+      <RouterLink to="/" class="back-button">Вернуться на главную</RouterLink>
+      <button class="back-button" @click="logout">Выйти</button>
     </div>
   </section>
 </template>
+
+<script setup>
+import PricingTable from '@/components/PricingTable/PricingTable.vue'
+</script>
 
 <script>
 import axios from 'axios'
@@ -88,9 +44,6 @@ export default {
     }
   },
   methods: {
-    goHome() {
-      this.$router.push('/')
-    },
     async logout() {
       try {
         await axios.post('http://localhost:5144/api/auth/logout', {}, { withCredentials: true })

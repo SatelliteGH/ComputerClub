@@ -67,7 +67,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
-import PricingTable from '../PricingTable.vue'
+import PricingTable from '../PricingTable/PricingTable.vue'
 import { defineProps } from 'vue'
 
 const props = defineProps({
@@ -114,6 +114,7 @@ const fetchUser = async () => {
   }
 }
 
+const emit = defineEmits(['booking-complete']);
 
 const allServices = ref([])
 //START 
@@ -126,6 +127,13 @@ const createBooking = async () => {
 
   if (pricedIntervals.value.length === 0) {
     alert('Выберите интервалы для бронирования')
+    return
+  }
+
+  const userWallet = await axios.get(`http://localhost:5144/api/Wallet/${userWalletId.value}`)
+
+  if (userWallet.data.balance < totalPrice.value) {
+    alert('Недостаточно средств')
     return
   }
 
@@ -157,11 +165,14 @@ const createBooking = async () => {
         console.warn('Не найдена услуга для интервала', interval)
         continue
       }
+      if(interval.to == "24:00")
+       interval.to = "23:59"
+
 
       const session = {
         startTime: `${selectedDate.value}T${interval.from}:00Z`,
         endTime: `${selectedDate.value}T${interval.to}:00Z`,
-        serviceId: service.id,
+        serviceTypeId: service.serviceType.id,
         clubId: selectedClub.value.id,
         userId: userId.value,
         transactionId: transactionId
@@ -169,6 +180,13 @@ const createBooking = async () => {
 
       console.log(session)
 
+      const wallet = {
+        id: userWalletId.value,
+        balance: userWallet.data.balance - totalPrice.value
+      }
+      await axios.put(`http://localhost:5144/api/Wallet/${userWalletId.value}`, wallet)
+
+      emit('booking-complete');
 
       await axios.post('http://localhost:5144/api/session', session)
     }
@@ -177,11 +195,8 @@ const createBooking = async () => {
     // Очистить выбор после успешного бронирования
     selectedTimes.value = []
     sessions.value = []
-    timeSlots.value = []
-    selectedDate.value = ''
-    selectedServiceClass.value = null
-    selectedClub.value = null
-
+    loadSessions()
+    generateTimeSlots()
   } catch (e) {
     console.error('Ошибка при создании бронирования:', e, e.data)
     alert('Ошибка при создании бронирования')
@@ -278,7 +293,7 @@ const loadClubServices = async () => {
     const services = await Promise.all(serviceIds.map(id =>
       axios.get(`http://localhost:5144/api/Services/${id}`).then(res => res.data)
     ))
-    allServices.value = services.filter(s => s.serviceClass === selectedServiceClass.value)
+    allServices.value = services.filter(s => s.serviceType.serviceClass === selectedServiceClass.value)
 
     console.log(services)
   } catch (e) {

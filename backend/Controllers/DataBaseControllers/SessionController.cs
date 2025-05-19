@@ -33,7 +33,12 @@ namespace club_backend.Controllers.DataBaseControllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Session>>> GetSessionsShort()
         {
-            var sessions = await _context.Sessions.ToListAsync();
+            var sessions = await _context.Sessions
+                                         .Include(s => s.Club)
+                                         .Include(s => s.ServiceType)
+                                         .Include(s => s.User)
+                                         .Include(s => s.Transaction)
+                                         .ToListAsync();
             return Ok(sessions);
         }
 

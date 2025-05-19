@@ -82,7 +82,7 @@
 }
 
 .slot.selected {
-  background-color: cyan;
+  background-color: #00ffff;
   color: black;
   font-weight: bold;
   box-shadow: 0 0 10px cyan;
@@ -119,8 +119,8 @@
 }
 
 .club-button {
-  background-color: #1e90ff;
-  color: white;
+  background-color: #00ffff;
+  color: rgb(0, 0, 0);
   font-size: 16px;
   padding: 12px 24px;
   border: none;
@@ -132,7 +132,7 @@
 }
 
 .club-button:hover {
-  background-color: #005bb5;
+  background-color: #066e7c;
 }
 
 .selected-club {

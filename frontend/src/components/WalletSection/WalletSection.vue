@@ -85,6 +85,18 @@ const fetchWallet = async () => {
     }
 }
 
+const updateBalance = async () => {
+    try {
+        const res = await axios.get(`http://localhost:5144/api/payment/get-wallet/${props.userEmail}`)
+        balance.value = res.data.balance ?? 0
+
+
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+defineExpose({ updateBalance })
 // Получение привязанных карт
 const fetchWalletCards = async () => {
     try {

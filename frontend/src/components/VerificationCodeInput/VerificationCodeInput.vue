@@ -66,25 +66,4 @@ export default {
 }
 </script>
 
-<style scoped>
-.code-input {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-.digit-box {
-  width: 40px;
-  height: 50px;
-  text-align: center;
-  font-size: 24px;
-  border: 2px solid #ccc;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.digit-box:focus {
-  border-color: #007bff;
-}
-</style>
+<style scoped src="./VerificationCodeInputStyle.css"/>

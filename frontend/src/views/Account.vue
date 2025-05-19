@@ -2,36 +2,11 @@
   <div class="dashboard">
     <h1>Личный кабинет {{ email }}</h1>
 
-    <WalletSection v-if="email" :userEmail="email" />
+    <WalletSection v-if="email" :userEmail="email" ref="wallet" />
+    <BookingSection v-if="email" :userEmail="email" @booking-complete="onBooking" />
+    <SessionTable v-if="email" :user-email="email" @update-wallet="updateWallet" ref="sessionTable" />
 
-    <div class="section actions">
-      <h2>🔒 Управление аккаунтом</h2>
-      <input type="password" class="input-field" placeholder="Старый пароль" v-model="oldPassword">
-      <input type="password" class="input-field" placeholder="Новый пароль" v-model="newPassword">
-      <button class="main-btn" @click="changePassword">Сменить пароль</button>
-      <p class="status-msg" :style="{ color: passwordMsgColor }">{{ passwordMsg }}</p>
-      <br>
-      <button class="main-btn danger">Удалить аккаунт</button>
-    </div>
-
-    <BookingSection v-if="email" :userEmail="email"/>
-    <div class="section history">
-      <h2>📜 История сессий</h2>
-      <table>
-        <tr>
-          <th>Дата</th>
-          <th>Время начала</th>
-          <th>Длительность</th>
-        </tr>
-        <tr v-for="(session, index) in history" :key="index">
-          <td>{{ session.date }}</td>
-          <td>{{ session.time }}</td>
-          <td>{{ session.hours }} ч.</td>
-        </tr>
-      </table>
-    </div>
-
-    <div>
+    <div class="navigation">
       <RouterLink to="/" class="back-button">Вернуться на главную</RouterLink>
       <button class="back-button" @click="logout">Выйти</button>
     </div>
@@ -44,7 +19,22 @@ import WalletSection from '@/components/WalletSection/WalletSection.vue';
 import axios from 'axios'
 import { ref, computed, onMounted } from 'vue'
 import BookingSection from '@/components/BookingSection/BookingSection.vue'
+import SessionTable from '@/components/SessionTable/SessionTable.vue';
 
+const wallet = ref(null);
+
+const sessionTable = ref(null)
+
+
+
+const updateWallet = () => {
+  wallet.value.updateBalance();
+}
+
+const onBooking = () => {
+  sessionTable.value.loadSessions();
+  wallet.value.updateBalance();
+}
 
 const currentPassword = ref('1234')
 const oldPassword = ref('')
@@ -56,25 +46,20 @@ const passwordMsgColor = ref('')
 const accessLevel = ref(0)
 const email = ref('')
 
-onMounted(() => {
-  const level = localStorage.getItem('accessLevel')
+
+
+onMounted(async () => {
   email.value = localStorage.getItem('userEmail')
-  if (level !== null) {
-    accessLevel.value = parseInt(level)
+
+  try {
+    const res = await axios.get(`http://localhost:5144/api/User/email/${email}`)
+    accessLevel.value = res.data.permission
     console.log(accessLevel.value)
   }
-})
-
-const changePassword = () => {
-  if (oldPassword.value === currentPassword.value) {
-    currentPassword.value = newPassword.value
-    passwordMsg.value = 'Пароль успешно изменён!'
-    passwordMsgColor.value = 'lightgreen'
-  } else {
-    passwordMsg.value = 'Старый пароль введён неверно.'
-    passwordMsgColor.value = 'red'
+  catch (error) {
+    console.log(error)
   }
-}
+})
 
 const bookingDate = ref('')
 const bookingTime = ref('')

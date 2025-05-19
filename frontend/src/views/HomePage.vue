@@ -120,8 +120,8 @@ export default {
 </script>
 
 <script setup>
-import PricingTable from '@/components/PricingTable.vue'
-import EquipmentSection from '@/components/EquipmentSection.vue'
+import PricingTable from '@/components/PricingTable/PricingTable.vue'
+import EquipmentSection from '@/components/EquipmentSection/EquipmentSection.vue'
 </script>
 
 <style src="@/assets/styles/home-page.css" scoped></style>

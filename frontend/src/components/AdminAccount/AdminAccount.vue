@@ -39,7 +39,7 @@
     <div v-else>
       <p class="loading-text">Загрузка пользователей...</p>
     </div>
-    <div>
+    <div class="navigation">
       <RouterLink to="/" class="back-button">Вернуться на главную</RouterLink>
       <button class="back-button" @click="logout">Выйти</button>
     </div>
