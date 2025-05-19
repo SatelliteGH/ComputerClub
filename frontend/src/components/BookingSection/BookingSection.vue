@@ -1,6 +1,5 @@
 <template>
   <div class="booking-selector">
-
     <h1 class="banner-title">Book session</h1>
 
     <section class="club-selection">
@@ -8,23 +7,42 @@
       <div class="club-buttons-container">
         <button v-for="club in clubs" :key="club.id"
           :class="['club-button', { 'selected-club': selectedClub && selectedClub.id === club.id }]"
-          @click="selectClub(club)">
+          @click="selectClub(club); loadSessions()">
           {{ club.address }}
         </button>
       </div>
     </section>
 
+    <PricingTable v-if="selectedClub" :clubId="selectedClub.id" :show-image="false" />
+
+    <section class="service-class-selection">
+      <h2>Выберите уровень услуги:</h2>
+      <div class="club-buttons-container">
+        <button v-for="(level, index) in serviceClass" :key="level"
+          :class="['club-button', { 'selected-club': selectedServiceClass === index }]"
+          @click="selectedServiceClass = index; loadSessions()">
+          {{ level }}
+        </button>
+
+      </div>
+    </section>
+
     <label>
       Дата:
-      <input type="date" v-model="selectedDate" @change="loadSessions" :min="minDate" />
+      <input type="date" v-model="selectedDate" @change="loadSessions()" :min="minDate" />
     </label>
 
     <div v-if="timeSlots.length > 0" class="time-table">
       <div v-for="(row, rowIndex) in groupedSlots" :key="rowIndex" class="time-row" @mouseup="endDrag"
         @mouseleave="endDrag">
-        <div v-for="slot in row" :key="slot.time" :class="[ 'slot',
-            { taken: slot.taken, selected: isSelected(slot.time), selecting: isSelecting(slot.time) }
-          ]" @mousedown.prevent="toggleSelection(slot)" @mouseenter="() => dragSelect(slot)">
+        <div v-for="slot in row" :key="slot.time" :class="[
+          'slot',
+          {
+            taken: slot.taken,
+            selected: isSelected(slot.time),
+            selecting: isSelecting(slot.time)
+          }
+        ]" @mousedown.prevent="toggleSelection(slot)" @mouseenter="() => dragSelect(slot)">
           {{ slot.time }}
         </div>
       </div>
@@ -33,18 +51,29 @@
     <div v-if="formattedIntervals.length > 0" class="result">
       Вы выбрали: {{ selectedDate }}
       <ul>
-        <li v-for="(interval, idx) in formattedIntervals" :key="idx">
-          {{ interval[0] }} - {{ interval[1] }}
+        <li v-for="(interval, idx) in pricedIntervals" :key="idx">
+          {{ interval.from }} - {{ interval.to }} — {{ interval.price.toFixed(2) }} руб
         </li>
       </ul>
+      <p>Итого: {{ totalPrice.toFixed(2) }} руб</p>
+      <button @click="createBooking">Забронировать</button>
     </div>
+
 
   </div>
 </template>
 
+
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
+import PricingTable from '../PricingTable.vue'
+import { defineProps } from 'vue'
+
+const props = defineProps({
+  userEmail: String,
+})
+
 
 const selectedDate = ref('')
 const selectedTimes = ref([])
@@ -58,11 +87,204 @@ const dragOver = ref(null)
 const clubs = ref([])
 const selectedClub = ref(null)
 
+
+const selectedServiceClass = ref(null);
+const serviceClass = ['Общий', 'VIP', 'Super VIP'];
+
+
 const minDate = new Date().toISOString().split('T')[0]
 
+
+const userId = ref(0)
+const userWalletId = ref(0)
+
 onMounted(() => {
+  fetchUser()
   loadClubs()
 })
+
+const fetchUser = async () => {
+  try {
+    const res = await axios.get(`http://localhost:5144/api/user/email/${props.userEmail}`)
+    userId.value = res.data.id
+    userWalletId.value = res.data.walletId
+  }
+  catch (error) {
+    console.log("User not found!")
+  }
+}
+
+
+const allServices = ref([])
+//START 
+const createBooking = async () => {
+  if (!selectedClub.value || !userWalletId.value || !userId.value || !selectedDate.value) {
+    alert('Заполните все поля для бронирования')
+    console.log(`${selectedClub.value} ${userWalletId.value} ${userId.value} ${selectedDate.value}`)
+    return
+  }
+
+  if (pricedIntervals.value.length === 0) {
+    alert('Выберите интервалы для бронирования')
+    return
+  }
+
+  try {
+    const transaction = {
+      transactionTimestamp: new Date().toISOString(),
+      transactionValue: -totalPrice.value,
+      walletId: userWalletId.value,
+    };
+
+
+    // Создаём транзакцию
+    console.log(transaction)
+
+    const transactionResponse = await axios.post('http://localhost:5144/api/transaction', transaction)
+    const transactionId = transactionResponse.data.id
+
+    // Создаём сессии для каждого интервала
+    for (const interval of pricedIntervals.value) {
+      // Для упрощения отправляем одну сессию на интервал (если нужно, можно разбить на 15-мин слоты)
+      // Найдём serviceId для начала интервала
+      const service = allServices.value.find(s => {
+        const from = s.timePeriod.startTime.slice(0, 5)
+        const to = s.timePeriod.endTime.slice(0, 5)
+        return isTimeInRange(interval.from, from, to)
+      })
+
+      if (!service) {
+        console.warn('Не найдена услуга для интервала', interval)
+        continue
+      }
+
+      const session = {
+        startTime: `${selectedDate.value}T${interval.from}:00Z`,
+        endTime: `${selectedDate.value}T${interval.to}:00Z`,
+        serviceId: service.id,
+        clubId: selectedClub.value.id,
+        userId: userId.value,
+        transactionId: transactionId
+      }
+
+      console.log(session)
+
+
+      await axios.post('http://localhost:5144/api/session', session)
+    }
+
+    alert('Бронирование успешно создано!')
+    // Очистить выбор после успешного бронирования
+    selectedTimes.value = []
+    sessions.value = []
+    timeSlots.value = []
+    selectedDate.value = ''
+    selectedServiceClass.value = null
+    selectedClub.value = null
+
+  } catch (e) {
+    console.error('Ошибка при создании бронирования:', e, e.data)
+    alert('Ошибка при создании бронирования')
+  }
+}
+
+
+
+
+
+
+// END
+
+const pricedIntervals = computed(() => {
+  if (!selectedTimes.value.length || !allServices.value.length) return []
+
+  const result = []
+
+  for (const [start, end] of formattedIntervals.value) {
+    const intervalSlots = getTimeSlotsInInterval(start, end)
+
+    let total = 0
+
+    for (const slotTime of intervalSlots) {
+      const service = allServices.value.find(s => {
+        const from = s.timePeriod.startTime.slice(0, 5)
+        const to = s.timePeriod.endTime.slice(0, 5)
+        return isTimeInRange(slotTime, from, to)
+      })
+
+      if (service) {
+        total += service.price / 4 // 15 минут = 1/4 часа
+      }
+    }
+
+    result.push({
+      from: start,
+      to: end,
+      price: total
+    })
+  }
+
+  return result
+})
+
+
+const totalPrice = computed(() =>
+  pricedIntervals.value.reduce((sum, p) => sum + p.price, 0)
+)
+function isTimeInRange(time, start, end) {
+  if (start < end) {
+    // Обычный интервал (например, 08:00–16:00)
+    return time >= start && time < end
+  } else {
+    // Интервал через полночь (например, 16:00–08:00)
+    return time >= start || time < end
+  }
+}
+
+function getTimeSlotsInInterval(start, end) {
+  const slots = []
+  let current = start
+  while (current < end) {
+    slots.push(current)
+    current = addMinutes(current, 15)
+  }
+  return slots
+}
+
+
+const loadSessions = async () => {
+  if (!selectedClub.value || !selectedDate.value || selectedServiceClass.value === null) return
+  selectedTimes.value = []
+
+  try {
+    await loadClubServices()
+    const res = await axios.get('http://localhost:5144/api/session/short', {
+      params: {
+        clubId: selectedClub.value.id,
+        date: selectedDate.value
+      }
+    })
+    sessions.value = res.data
+    generateTimeSlots()
+  } catch (e) {
+    console.error('Ошибка загрузки данных:', e)
+  }
+}
+
+const loadClubServices = async () => {
+  try {
+    const res = await axios.get(`http://localhost:5144/api/ClubService/GetServicesId/${selectedClub.value.id}`)
+    const serviceIds = res.data
+    const services = await Promise.all(serviceIds.map(id =>
+      axios.get(`http://localhost:5144/api/Services/${id}`).then(res => res.data)
+    ))
+    allServices.value = services.filter(s => s.serviceClass === selectedServiceClass.value)
+
+    console.log(services)
+  } catch (e) {
+    console.error('Ошибка загрузки услуг:', e)
+  }
+}
 
 const loadClubs = async () => {
   try {
@@ -81,22 +303,6 @@ const selectClub = (club) => {
   selectedDate.value = ''
 }
 
-const loadSessions = async () => {
-  if (!selectedClub.value || !selectedDate.value) return
-  selectedTimes.value = []
-  try {
-    const res = await axios.get('http://localhost:5144/api/session/short', {
-      params: {
-        clubId: selectedClub.value.id,
-        date: selectedDate.value
-      }
-    })
-    sessions.value = res.data
-    generateTimeSlots()
-  } catch (e) {
-    console.error('Ошибка загрузки сессий:', e)
-  }
-}
 
 const generateTimeSlots = () => {
   const slots = []
@@ -108,14 +314,19 @@ const generateTimeSlots = () => {
     const timeStr = slotTime.toTimeString().substring(0, 5)
 
     const isTaken = sessions.value.some(session => {
-      const start = new Date(session.startTime)
-      const end = new Date(session.endTime)
+      const start = new Date(session.startTime);
+      const end = new Date(session.endTime);
+
+      const localStart = new Date(start.getTime() + start.getTimezoneOffset() * 60000);
+      const localEnd = new Date(end.getTime() + end.getTimezoneOffset() * 60000);
+
       return (
-        new Date(start).toDateString() === dateObj.toDateString() &&
-        slotTime >= start &&
-        slotTime < end
-      )
-    })
+        localStart.toDateString() === dateObj.toDateString() &&
+        slotTime >= localStart &&
+        slotTime < localEnd
+      );
+    });
+
 
     slots.push({ time: timeStr, taken: isTaken })
   }

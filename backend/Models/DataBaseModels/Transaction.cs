@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace club_backend.Models.DataBase;
 
@@ -20,5 +21,6 @@ public class Transaction
     [Column("wallet_id")]
     public int WalletId { get; set; }
 
-    public Wallet Wallet { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Wallet? Wallet { get; set; }
 }

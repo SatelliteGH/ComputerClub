@@ -14,11 +14,7 @@
       <button class="main-btn danger">Удалить аккаунт</button>
     </div>
 
-    <BookingSection
-  :selectedDate="bookingDate"
-  :clubId="1"
-  @timeSelected="(val) => bookingTime = val"
-/>
+    <BookingSection v-if="email" :userEmail="email"/>
     <div class="section history">
       <h2>📜 История сессий</h2>
       <table>
@@ -118,29 +114,6 @@ const generateTimeOptions = () => {
       timeOptions.value.push(`${hour}:${minute}`)
     }
   }
-}
-
-const submitBooking = () => {
-  const now = new Date()
-  const selected = new Date(`${bookingDate.value}T${bookingTime.value}`)
-  if (selected < now) {
-    bookingMsg.value = 'Нельзя бронировать время в прошлом.'
-    bookingMsgColor.value = 'red'
-    return
-  }
-
-  history.value.unshift({
-    date: bookingDate.value,
-    time: bookingTime.value,
-    hours: bookingHours.value
-  })
-
-  bookingMsg.value = `Бронь на ${bookingHours.value} ч. оформлена на ${bookingDate.value} в ${bookingTime.value}`
-  bookingMsgColor.value = 'lightgreen'
-
-  bookingDate.value = ''
-  bookingTime.value = ''
-  bookingHours.value = 1
 }
 </script>
 

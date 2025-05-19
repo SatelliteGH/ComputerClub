@@ -20,19 +20,19 @@ namespace club_backend.Models.DataBase
         [Column("service_id")]
         public int ServiceId { get; set; }
 
-        public virtual Service Service { get; set; }
+        public virtual Service? Service { get; set; }
 
         [ForeignKey("club_id")]
         [Column("club_id")]
         public int ClubId { get; set; }
 
-        public virtual Club Club { get; set; }
+        public virtual Club? Club { get; set; }
 
         [ForeignKey("user_id")]
         [Column("user_id")]
         public int UserId { get; set; }
 
-        public virtual User User { get; set; }
+        public virtual User? User { get; set; }
 
         [ForeignKey("transaction_id")]
         [Column("transaction_id")]
