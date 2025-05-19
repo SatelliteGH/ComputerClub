@@ -18,7 +18,6 @@ namespace club_backend.Controllers.DataBaseControllers
         }
 
 
-        // Получить все сессии
         [HttpGet("short")]
         public async Task<ActionResult<IEnumerable<Session>>> GetSessions()
         {
@@ -43,7 +42,6 @@ namespace club_backend.Controllers.DataBaseControllers
         }
 
 
-        // Получить сессию по id
         [HttpGet("{id}")]
         public async Task<ActionResult<Session>> GetSession(int id)
         {
@@ -77,7 +75,6 @@ namespace club_backend.Controllers.DataBaseControllers
         }
 
 
-        // Обновить сессию
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateSession(int id, Session session)
         {
@@ -108,7 +105,6 @@ namespace club_backend.Controllers.DataBaseControllers
         }
 
 
-        // Удалить сессию
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteSession(int id)
         {

@@ -54,7 +54,7 @@ namespace club_backend.Services
             string verificationText =
                 $"Hello! \n\nYour verification code is: {verificationCode}\n\n" +
                 $"Please use this code to complete your registration.";
-            
+
             string verificationSubject = "Email Verification Code";
 
             await SendEmailAsync(toEmail, verificationSubject, verificationText);
