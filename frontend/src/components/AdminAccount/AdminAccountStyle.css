@@ -74,3 +74,19 @@
   text-align: center;
   color: #ccc;
 }
+
+ .back-button {
+      background-color: cyan;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 30px;
+  }
+
+  .back-button:hover {
+      background-color: #00bcd4;
+  }
