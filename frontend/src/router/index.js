@@ -26,7 +26,7 @@ const routes = [
   {
   path: '/account/manager',
   name: 'managerAccount',
-  component: () => import('@/views/Account.vue'),
+  component: () => import('@/components/ManagerAccount/ManagerAccount.vue'),
   meta: { requiresAuth: true }
 },
 {

@@ -39,16 +39,16 @@
     <div v-else>
       <p class="loading-text">Загрузка пользователей...</p>
     </div>
-
-    <h2 class="panel-title" style="margin-top: 40px;">Редактирование стоимости</h2>
-    <PricingTable :clubId="selectedClubId" :isAdmin="true" />
+    <div>
+      <RouterLink to="/" class="back-button">Вернуться на главную</RouterLink>
+      <button class="back-button" @click="logout">Выйти</button>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
-import PricingTable from '@/components/PricingTable.vue'
 
 const users = ref([])
 const selectedClubId = 1
@@ -61,15 +61,6 @@ const loadUsers = async () => {
     users.value = res.data
   } catch (err) {
     console.error('Ошибка загрузки пользователей:', err)
-  }
-}
-
-const promoteToManager = async (userId) => {
-  try {
-    await axios.put(`http://localhost:5144/api/users/${userId}/promote`)
-    await loadUsers()
-  } catch (err) {
-    console.error('Ошибка при назначении:', err)
   }
 }
 
@@ -96,6 +87,24 @@ const translateRole = (role) => {
 }
 
 onMounted(loadUsers)
+</script>
+
+<script>
+export default
+  {
+    methods: {
+      async logout() {
+        try {
+          await axios.post('http://localhost:5144/api/auth/logout', {}, { withCredentials: true })
+
+          this.$router.push('/signin')
+        } catch (error) {
+          console.error('Ошибка при выходе:', error)
+        }
+        this.$router.push('/signin')
+      }
+    }
+  }
 </script>
 
 <style src="./AdminAccountStyle.css" scoped></style>

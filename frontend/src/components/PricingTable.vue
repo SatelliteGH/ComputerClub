@@ -101,7 +101,7 @@ export default {
     }
   },
  watch: {
-  selectedClubId: {
+  clubId: {
     immediate: true,
     handler(newId) {
       if (newId) this.loadPricesForClub(newId)
