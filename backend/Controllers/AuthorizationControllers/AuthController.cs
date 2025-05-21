@@ -43,6 +43,9 @@ public class AuthController : ControllerBase
         }
 
         HttpContext.Session.SetString("UserId", existingUser.Id.ToString());
+        if(existingUser.Permission != null)
+            HttpContext.Session.SetString("UserPermission", ((int)existingUser.Permission).ToString());
+
 
         return Ok("Login successful.");
     }
@@ -133,6 +136,15 @@ public class AuthController : ControllerBase
         return Unauthorized();
     }
 
+
+    [HttpGet("check-permission")]
+    public IActionResult CheckPermission()
+    {
+        var userPermission = HttpContext.Session.GetString("UserPermission");
+        if (userPermission != null)
+            return Ok(int.Parse(userPermission));
+        else return Ok(0);
+    }
 
     [HttpPost("logout")]
     public IActionResult Logout()

@@ -24,17 +24,17 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
-  path: '/account/manager',
-  name: 'managerAccount',
-  component: () => import('@/components/ManagerAccount/ManagerAccount.vue'),
-  meta: { requiresAuth: true }
-},
-{
-  path: '/account/admin',
-  name: 'adminAccount',
-  component: () => import('@/components/AdminAccount/AdminAccount.vue'),
-  meta: { requiresAuth: true }
-}
+    path: '/account/manager',
+    name: 'managerAccount',
+    component: () => import('@/components/ManagerAccount/ManagerAccount.vue'),
+    meta: { requiresAuth: true, permission: 1 }
+  },
+  {
+    path: '/account/admin',
+    name: 'adminAccount',
+    component: () => import('@/components/AdminAccount/AdminAccount.vue'),
+    meta: { requiresAuth: true, permission: 2 }
+  }
 ]
 
 const router = createRouter({
@@ -48,13 +48,28 @@ router.beforeEach(async (to, from, next) => {
       await axios.get('http://localhost:5144/api/auth/check-session', {
         withCredentials: true
       })
-      next()
+
+      if (to.meta.permission !== undefined) {
+        const res = await axios.get('http://localhost:5144/api/auth/check-permission', {
+          withCredentials: true
+        })
+
+        if (res.data >= to.meta.permission) {
+          next()
+        } else {
+          next('/signin')
+        }
+      } else {
+        next()
+      }
+
     } catch {
-      next('/signin') 
+      next('/signin')
     }
   } else {
-    next()
+    next() 
   }
 })
+
 
 export default router
