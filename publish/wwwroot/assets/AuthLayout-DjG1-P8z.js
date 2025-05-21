@@ -1,0 +1,1 @@
+import{_ as t,c,q as o,f as s}from"./index-CNWV4BR2.js";const a={},n={class:"auth-layout"};function r(e,_){return s(),c("div",n,[o(e.$slots,"default",{},void 0)])}const f=t(a,[["render",r],["__scopeId","data-v-68cc94c1"]]);export{f as A};
