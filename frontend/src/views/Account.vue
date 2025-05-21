@@ -52,7 +52,7 @@ onMounted(async () => {
   email.value = localStorage.getItem('userEmail')
 
   try {
-    const res = await axios.get(`http://localhost:5144/api/User/email/${email}`)
+    const res = await axios.get(`http://localhost:5144/api/User/email/${email.value}`)
     accessLevel.value = res.data.permission
     console.log(accessLevel.value)
   }

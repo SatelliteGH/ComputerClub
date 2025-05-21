@@ -1,6 +1,7 @@
 using backend.Models.CustomTypes;
 using club_backend.Data;
 using club_backend.Services;
+using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -35,6 +36,13 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod()
               .AllowCredentials();
     });
+    options.AddPolicy(name: "SpecificOrigin",
+                      policy  =>
+                      {
+                          policy.WithOrigins("http://localhost:5144", "https://localhost:5144")
+                                .AllowAnyHeader()
+                                .AllowAnyMethod();
+                      });
 });
 
 
@@ -59,12 +67,17 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
-app.UseSession();       
-app.UseCors("AllowAll");
 app.UseRouting();
+app.UseCors("SpecificOrigin");
 app.UseAuthorization();
+app.UseSession();
+
+app.UseDefaultFiles();  
+app.UseStaticFiles();    
+
+app.MapFallbackToFile("index.html");
 
 app.MapControllers();
 
